@@ -7,7 +7,7 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "atlas_site.settings")
 ON_VERCEL = bool(os.environ.get("VERCEL"))
 if ON_VERCEL:
     # Vercel has no permanent disk and loads this file for Django projects.
-    # Run the prebuilt demo database read-only from /tmp (see api/index.py and docs/DEPLOY.md).
+    # Run the prebuilt demo database read-only from /tmp (see docs/DEPLOY.md).
     os.environ.setdefault("ATLAS_READ_ONLY", "1")
     os.environ.setdefault("ATLAS_DATA_DIR", "/tmp/atlas_data")
     _root = Path(__file__).resolve().parent.parent

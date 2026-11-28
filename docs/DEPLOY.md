@@ -49,11 +49,10 @@ For your own domain add `ATLAS_ALLOWED_HOSTS=atlas.example.com`.
 ### How it works
 | File | Role |
 |---|---|
-| `vercel.json` | Sends every request to `api/index.py`, except files that exist in `public/` |
-| `api/index.py` | Copies the demo database to `/tmp`, turns on read-only mode, exposes the app as `app` |
+| `atlas_site/wsgi.py` | On Vercel it copies the demo database to `/tmp`, turns on read-only mode, exposes the app as `app` |
 | `deploy/demo.sqlite3` | The scanned demo project |
 | `public/static/` | CSS, JS, fonts and images from `build_vercel.py` |
-| `ATLAS_READ_ONLY=1` | Set by `api/index.py`. Blocks uploads, scans, settings, layouts and exports; no token needed |
+| `ATLAS_READ_ONLY=1` | Set by `atlas_site/wsgi.py` on Vercel. Blocks uploads, scans, settings, layouts and exports; no token needed |
 
 ---
 

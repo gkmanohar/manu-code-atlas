@@ -39,10 +39,10 @@ Phases 1–6 and 8 (except installer) are done; see `docs/MODULE_STATUS.md` and 
 - `static/css/atlas.css` = base component library + one v5 layer. Old override layers were removed; a backup of v4 is not kept in the repo.
 
 ### Deployment and robustness (current)
-- `ATLAS_READ_ONLY=1` (Vercel, via `api/index.py`): `/` shows the landing page, `ReadOnlyMiddleware` refuses every non-GET request, changing controls are hidden (`read_only` in templates), no token.
+- `ATLAS_READ_ONLY=1` (Vercel, via `atlas_site/wsgi.py`): `/` shows the landing page, `ReadOnlyMiddleware` refuses every non-GET request, changing controls are hidden (`read_only` in templates), no token.
 - `deploy/build_vercel.py` rebuilds `deploy/demo.sqlite3`, `deploy/demo_exports/` and `public/static/`. Rerun after static or scanner changes.
 - Full app: `Dockerfile` + `render.yaml`; env `ATLAS_ACCESS_TOKEN`, `ATLAS_ALLOWED_HOSTS`, `ATLAS_CSRF_TRUSTED_ORIGINS`, `ATLAS_SECRET_KEY`, `ATLAS_BEHIND_PROXY`.
-- `core/relocate.py` repairs demo, ZIP-project and export paths after the folder moved; called by `atlas_serve` and `api/index.py`.
+- `core/relocate.py` repairs demo, ZIP-project and export paths after the folder moved; called by `atlas_serve` and `atlas_site/wsgi.py`.
 - Worker: survives polling errors (logs to `DATA_DIR/logs/worker.log`), writes `worker.heartbeat`; `atlas_serve` restarts dead workers; `/jobs/api/` reports `worker`.
 - Waiting page (`_no_scan_inline.html`, `[data-scan-wait]` in app.js) polls progress and reloads when the scan finishes.
 - Landing page `/welcome/` (`core/landing.html`), opening animation `_intro.html` (once per session, `sessionStorage['atlas-intro']`).
