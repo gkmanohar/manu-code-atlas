@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<key id="lang" for="node" attr.name="language" attr.type="string"/>
+<key id="loc" for="node" attr.name="loc" attr.type="int"/>
+<key id="kind" for="edge" attr.name="kind" attr.type="string"/>
+<key id="conf" for="edge" attr.name="confidence" attr.type="string"/>
+<graph id="files" edgedefault="directed">
+<node id="catalog/__init__.py"><data key="lang">python</data><data key="loc">0</data></node>
+<node id="catalog/base.py"><data key="lang">python</data><data key="loc">6</data></node>
+<node id="catalog/cycle_a.py"><data key="lang">python</data><data key="loc">5</data></node>
+<node id="catalog/cycle_b.py"><data key="lang">python</data><data key="loc">9</data></node>
+<node id="catalog/helpers.py"><data key="lang">python</data><data key="loc">12</data></node>
+<node id="catalog/migrations/0001_initial.py"><data key="lang">python</data><data key="loc">8</data></node>
+<node id="catalog/migrations/__init__.py"><data key="lang">python</data><data key="loc">0</data></node>
+<node id="catalog/missing_import.py"><data key="lang">python</data><data key="loc">2</data></node>
+<node id="catalog/models.py"><data key="lang">python</data><data key="loc">17</data></node>
+<node id="catalog/plugins.py"><data key="lang">python</data><data key="loc">6</data></node>
+<node id="catalog/services.py"><data key="lang">python</data><data key="loc">18</data></node>
+<node id="catalog/text_utils.py"><data key="lang">python</data><data key="loc">12</data></node>
+<node id="catalog/urls.py"><data key="lang">python</data><data key="loc">8</data></node>
+<node id="catalog/views.py"><data key="lang">python</data><data key="loc">19</data></node>
+<node id="frontend/src/app.tsx"><data key="lang">typescript</data><data key="loc">14</data></node>
+<node id="frontend/src/baseCart.ts"><data key="lang">typescript</data><data key="loc">7</data></node>
+<node id="frontend/src/broken.ts"><data key="lang">typescript</data><data key="loc">2</data></node>
+<node id="frontend/src/cart.ts"><data key="lang">typescript</data><data key="loc">13</data></node>
+<node id="frontend/src/components/Button.tsx"><data key="lang">typescript</data><data key="loc">5</data></node>
+<node id="frontend/src/index.ts"><data key="lang">typescript</data><data key="loc">3</data></node>
+<node id="frontend/src/legacy.js"><data key="lang">javascript</data><data key="loc">6</data></node>
+<node id="frontend/src/ring1.ts"><data key="lang">typescript</data><data key="loc">2</data></node>
+<node id="frontend/src/ring2.ts"><data key="lang">typescript</data><data key="loc">3</data></node>
+<node id="frontend/src/types.ts"><data key="lang">typescript</data><data key="loc">7</data></node>
+<node id="frontend/src/unresolved.ts"><data key="lang">typescript</data><data key="loc">8</data></node>
+<node id="frontend/src/utils/format.ts"><data key="lang">typescript</data><data key="loc">5</data></node>
+<node id="frontend/src/utils/math.ts"><data key="lang">typescript</data><data key="loc">5</data></node>
+<node id="manage.py"><data key="lang">python</data><data key="loc">12</data></node>
+<node id="shop/__init__.py"><data key="lang">python</data><data key="loc">0</data></node>
+<node id="shop/settings.py"><data key="lang">python</data><data key="loc">3</data></node>
+<node id="shop/urls.py"><data key="lang">python</data><data key="loc">5</data></node>
+<edge source="catalog/cycle_a.py" target="catalog/cycle_b.py"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="catalog/cycle_a.py" target="catalog/cycle_b.py"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="catalog/cycle_b.py" target="catalog/cycle_a.py"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="catalog/cycle_b.py" target="catalog/cycle_a.py"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="catalog/services.py" target="catalog/helpers.py"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="catalog/services.py" target="catalog/base.py"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="catalog/services.py" target="catalog/base.py"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="catalog/services.py" target="catalog/models.py"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="catalog/services.py" target="catalog/models.py"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="catalog/services.py" target="catalog/base.py"><data key="kind">inherits</data><data key="conf">verified</data></edge>
+<edge source="catalog/services.py" target="catalog/helpers.py"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="catalog/services.py" target="catalog/base.py"><data key="kind">calls</data><data key="conf">high</data></edge>
+<edge source="catalog/urls.py" target="catalog/views.py"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="catalog/views.py" target="catalog/services.py"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="catalog/views.py" target="catalog/services.py"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="catalog/views.py" target="catalog/services.py"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/utils/format.ts"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/utils/format.ts"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/utils/math.ts"><data key="kind">references</data><data key="conf">high</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/components/Button.tsx"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/components/Button.tsx"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/cart.ts"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/cart.ts"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/cart.ts"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/utils/math.ts"><data key="kind">calls</data><data key="conf">high</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/components/Button.tsx"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/app.tsx" target="frontend/src/utils/format.ts"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/cart.ts" target="frontend/src/types.ts"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/cart.ts" target="frontend/src/types.ts"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/cart.ts" target="frontend/src/baseCart.ts"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/cart.ts" target="frontend/src/baseCart.ts"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/cart.ts" target="frontend/src/baseCart.ts"><data key="kind">inherits</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/cart.ts" target="frontend/src/types.ts"><data key="kind">implements</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/cart.ts" target="frontend/src/baseCart.ts"><data key="kind">calls</data><data key="conf">high</data></edge>
+<edge source="frontend/src/index.ts" target="frontend/src/app.tsx"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/index.ts" target="frontend/src/app.tsx"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/index.ts" target="frontend/src/app.tsx"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/legacy.js" target="frontend/src/utils/format.ts"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/legacy.js" target="frontend/src/utils/format.ts"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/legacy.js" target="frontend/src/utils/format.ts"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/ring1.ts" target="frontend/src/ring2.ts"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/ring1.ts" target="frontend/src/ring2.ts"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/ring1.ts" target="frontend/src/ring2.ts"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/ring2.ts" target="frontend/src/ring1.ts"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/ring2.ts" target="frontend/src/ring1.ts"><data key="kind">references</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/ring2.ts" target="frontend/src/ring1.ts"><data key="kind">calls</data><data key="conf">verified</data></edge>
+<edge source="frontend/src/unresolved.ts" target="frontend/src/utils/math.ts"><data key="kind">imports</data><data key="conf">high</data></edge>
+<edge source="frontend/src/utils/format.ts" target="frontend/src/utils/math.ts"><data key="kind">reexports</data><data key="conf">verified</data></edge>
+<edge source="shop/urls.py" target="catalog/urls.py"><data key="kind">imports</data><data key="conf">verified</data></edge>
+<edge source="catalog/urls.py" target="catalog/views.py"><data key="kind">routes_to</data><data key="conf">verified</data></edge>
+</graph></graphml>

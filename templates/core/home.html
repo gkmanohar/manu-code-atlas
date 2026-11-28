@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% load atlas %}
+{% block title %}Projects · MANU Code Atlas{% endblock %}
+{% block content %}
+<section class="card hero-banner">
+  <div style="flex:1;min-width:0"><h1>See how your code fits together.</h1>
+    <p class="muted" style="margin:10px 0 0;max-width:640px">Import a project and Atlas maps its files, symbols and relationships, with the evidence for each one. Everything runs on this machine, and Atlas reads your code but never runs it.</p></div>
+  {% include "icons.html" with i="art" %}
+</section>
+<div class="hero">
+  <div class="card">
+    <h2>Add a project</h2>
+    <div class="grid g2 import-cols">
+      <form method="post" action="{% url 'import_zip' %}" enctype="multipart/form-data" class="import-form">{% csrf_token %}
+        <h3 class="import-h"><span class="ico-sm">{% include "icons.html" with i="upload" %}</span>Import a ZIP archive</h3>
+        <div class="field"><label for="zf">Archive (.zip)</label><input id="zf" type="file" name="archive" accept=".zip" required></div>
+        <div class="field"><label for="zn">Name (optional)</label><input id="zn" type="text" name="name" maxlength="200"></div>
+        <div class="field"><label for="zw">Workspace</label><input id="zw" type="text" name="workspace" value="Default" maxlength="120"></div>
+        <button class="btn primary" type="submit">Upload &amp; scan</button>
+        <p class="small faint" style="margin-top:8px">Path traversal, symlinks, encrypted entries and zip bombs are rejected.</p>
+      </form>
+      <form method="post" action="{% url 'import_path' %}" class="import-form">{% csrf_token %}
+        <h3 class="import-h"><span class="ico-sm">{% include "icons.html" with i="folder" %}</span>Register a local folder</h3>
+        <div class="field"><label for="pp">Directory path</label><input id="pp" type="text" name="path" placeholder="Folder path" required></div>
+        <div class="field"><label for="pn">Name (optional)</label><input id="pn" type="text" name="name" maxlength="200"></div>
+        <div class="field"><label for="pw">Workspace</label><input id="pw" type="text" name="workspace" value="Default" maxlength="120"></div>
+        <button class="btn primary" type="submit">Register &amp; scan</button>
+        <p class="small faint" style="margin-top:8px">Files are read in place. Git history is read with <code>git log</code> only.</p>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <h2>How the analysis works</h2>
+    <ol class="steps">
+      <li>Inventory files with your exclusion rules (<span class="mono">node_modules</span>, <span class="mono">.venv</span>, <span class="mono">dist</span> … by default).</li>
+      <li>Parse Python with <b>ast</b>, JavaScript/TypeScript with <b>Tree-sitter</b>.</li>
+      <li>Resolve imports, calls, inheritance and routes into relations with evidence and a confidence class.</li>
+      <li>Build graphs, cycles, metrics, impact and documentation from those relations only.</li>
+    </ol>
+    <hr>
+    <div class="legend"><span><i class="dot" style="background:var(--verified)"></i>verified</span><span><i class="dot" style="background:var(--high)"></i>high confidence</span><span><i class="dot" style="background:var(--low)"></i>lower confidence</span><span><i class="dot" style="background:var(--unresolved)"></i>unresolved</span></div>
+  </div>
+</div>
+{% for ws, projects in workspaces.items %}
+<h2 class="sec">{{ ws }} workspace</h2>
+<div class="grid g3">
+  {% for p in projects %}
+  <a class="card proj-card" href="{% url 'command_center' p.id %}">
+    <div class="row" style="justify-content:space-between"><span class="row" style="gap:12px"><span class="orb {% cycle '' 'v2' 'v3' %}" aria-hidden="true">{{ p.name|slice:":1"|upper }}</span><b style="font-size:16px">{{ p.name }}</b></span>{% if p.is_demo %}<span class="badge">demo data</span>{% else %}<span class="badge">{{ p.get_source_kind_display }}</span>{% endif %}</div>
+    <span class="path muted">{{ p.root_path|truncatechars:70 }}</span>
+    {% with s=p.latest_scan %}{% if s %}
+      <div class="row small"><span>{{ s.stats.modules }} modules</span><span>{{ s.stats.classes }} classes</span><span>{{ s.stats.functions|add:s.stats.methods }} functions</span><span class="muted">scan #{{ s.number }}</span></div>
+    {% else %}<span class="small muted">{{ p.nscans }} scan(s), none completed yet</span>{% endif %}{% endwith %}
+  </a>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="card empty" style="margin-top:20px">{% include "icons.html" with i="art" %}<h2>No projects yet</h2><p>Import a ZIP or register a local directory above. To try the tool on the bundled synthetic fixture, run <code>python manage.py atlas_demo</code>.</p></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load atlas %}
+{% block title %}{{ project.name }} · Symbols{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Symbol Search</h1><p>Exact, prefix, substring and fuzzy matching over classes, functions, methods, components, interfaces and module variables. Callers are known only where a call was resolved.</p></div></div>
+<form method="get" class="row" style="margin-bottom:16px">{% if request.GET.scan %}<input type="hidden" name="scan" value="{{ request.GET.scan }}">{% endif %}
+  <input type="search" name="q" value="{{ q }}" placeholder="e.g. PriceCalculator, normlize, total" style="width:360px" autofocus>
+  <select name="kind"><option value="">all kinds</option>{% for k in kinds %}<option value="{{ k }}" {% if k == kind %}selected{% endif %}>{{ k }}</option>{% endfor %}</select>
+  <button class="btn primary">Search</button></form>
+<div class="grid g2">
+  <div class="card"><h2>Results {% if q %}<span class="muted small">for “{{ q }}”</span>{% endif %}</h2>
+    {% if results %}<table class="t">{% for r in results %}<tr>
+      {% if r.type == 'file' %}<td><span class="kind-ico k-variable">F</span></td><td><a class="path" href="{% url 'explorer' project.id %}?file={{ r.obj.path|urlencode }}">{{ r.obj.path }}</a></td><td><span class="badge">file</span></td>
+      {% else %}<td><span class="kind-ico k-{{ r.obj.kind }}">{{ r.obj.kind|kshort }}</span></td>
+      <td><a href="{% url 'symbols' project.id %}{% q id=r.obj.id %}">{{ r.obj.qualname }}</a><div class="small faint path">{{ r.obj.file.path }}:{{ r.obj.line }}</div></td><td><span class="badge">{{ r.match }}</span></td>{% endif %}
+    </tr>{% endfor %}</table>{% elif q %}<p class="muted">No matching symbols.</p>{% else %}<p class="muted">Type a name to search.</p>{% endif %}</div>
+  <div class="card">{% if selected %}
+    <div class="row" style="justify-content:space-between"><h2><span class="kind-ico k-{{ selected.kind }}">{{ selected.kind|kshort }}</span> {{ selected.qualname }}</h2>
+      <div class="row"><a class="btn sm primary" href="{% url 'explorer' project.id %}?file={{ selected.file.path|urlencode }}&line={{ selected.line }}">Definition</a>
+      <a class="btn sm" href="{% url 'impact' project.id %}?symbol_id={{ selected.id }}">Impact</a>
+      <a class="btn sm" href="{% url 'code_map' project.id %}?level=symbol&focus={{ selected.file.path|urlencode }}::{{ selected.qualname|urlencode }}">Graph</a></div></div>
+    <dl class="kv"><dt>Kind</dt><dd>{{ selected.kind }}</dd><dt>Defined in</dt><dd class="path">{{ selected.file.path }}:{{ selected.line }}–{{ selected.end_line }}</dd>
+      {% if selected.bases %}<dt>Bases</dt><dd>{{ selected.bases|join:", " }}</dd>{% endif %}
+      {% if selected.decorators %}<dt>Decorators</dt><dd>{{ selected.decorators|join:", " }}</dd>{% endif %}
+      {% for k, v in selected.metrics.items %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+      <dt>Exported</dt><dd>{{ selected.exported|yesno:"yes,no / not declared" }}</dd></dl>
+    {% if children %}<h3 style="margin-top:14px">Members</h3>{% for c in children %}<div><span class="kind-ico k-{{ c.kind }}">{{ c.kind|kshort }}</span> <a href="{% url 'symbols' project.id %}{% q id=c.id %}">{{ c.name }}</a></div>{% endfor %}{% endif %}
+    <h3 style="margin-top:14px">Used by ({{ callers|length }})</h3>
+    {% for r in callers %}<div class="rel"><div class="rel-h"><span class="badge">{{ r.kind }}</span><span class="badge {{ r.confidence }}">{{ r.confidence }}</span>
+      <a class="path" href="{% url 'explorer' project.id %}?file={{ r.src_file.path|urlencode }}&line={{ r.line }}">{{ r.src_symbol.qualname|default:"<module>" }} · {{ r.src_file.path }}:{{ r.line }}</a></div>
+      <div class="evidence">{{ r.evidence }}</div><div class="why">{{ r.reason }}</div></div>{% empty %}<p class="small muted">No resolved callers or references.</p>{% endfor %}
+    <h3 style="margin-top:14px">Depends on ({{ callees|length }})</h3>
+    {% for r in callees %}<div class="small" style="margin-bottom:4px"><span class="badge">{{ r.kind }}</span> <span class="badge {{ r.confidence }}">{{ r.confidence }}</span>
+      {% if r.dst_symbol %}<a href="{% url 'symbols' project.id %}{% q id=r.dst_symbol.id %}">{{ r.dst_symbol.qualname }}</a> <span class="faint path">{{ r.dst_file.path }}</span>{% else %}<span class="path">{{ r.target_text }}</span>{% endif %} <span class="faint">L{{ r.line }}</span></div>{% empty %}<p class="small muted">No resolved outgoing relations.</p>{% endfor %}
+    {% if unresolved_mentions %}<h3 style="margin-top:14px">Possibly related unresolved references</h3><p class="small muted">Unresolved relations whose target text mentions “{{ selected.name }}”. They may or may not refer to this symbol.</p>
+    {% for r in unresolved_mentions %}<div class="small"><a class="path" href="{% url 'explorer' project.id %}?file={{ r.src_file.path|urlencode }}&line={{ r.line }}">{{ r.src_file.path }}:{{ r.line }}</a> <span class="faint">{{ r.target_text }}</span></div>{% endfor %}{% endif %}
+  {% else %}<div class="empty">Select a result to see its definition, callers and dependencies.</div>{% endif %}</div>
+</div>
+{% endblock %}

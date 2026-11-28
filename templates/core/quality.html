@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load static atlas %}
+{% block title %}{{ project.name }} · Code Quality{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Code Quality &amp; Complexity</h1><p>Measured metrics only. A large or complex unit is a place to look, not proof of bad code.</p></div></div>
+<div class="grid g3">
+  <div class="card"><h2>Complexity distribution</h2><div style="height:170px"><canvas data-chart="bar" data-source="hist"></canvas></div>{{ hist|json_script:"hist" }}
+    <details style="margin-top:8px"><summary>Formula</summary><p class="small muted" style="margin-top:6px">McCabe cyclomatic complexity = 1 + decision points. Python: if/elif, for, while, except, assert, conditional expression, each extra boolean operand, comprehension clauses, match cases. JS/TS: if, loops, catch, ternary, non-default switch cases, &&, ||, ??. Nested functions are measured separately. 10 is a common review threshold.</p></details></div>
+  <div class="card"><h2>Deepest dependency chains</h2><p class="small muted">Longest acyclic import paths (files in cycles excluded).</p>
+    {% for c in chains %}<div class="chain" style="margin-bottom:6px">{{ c|length }} files: {% for p in c %}<b>{{ p|basename }}</b>{% if not forloop.last %} → {% endif %}{% endfor %}</div>{% empty %}<p class="muted">No chains longer than two files.</p>{% endfor %}</div>
+  <div class="card"><h2>Exact structural duplicates</h2><p class="small muted">Functions with identical bodies (Python AST without positions; JS/TS whitespace-normalised source), ≥ 5 lines. Near-duplicates are not detected.</p>
+    {% for g in duplicates %}<div class="rel"><span class="badge">{{ g.language }}</span>{% for m in g.members %}<div class="small"><a class="path" href="{% url 'explorer' project.id %}?file={{ m.path|urlencode }}&line={{ m.line }}">{{ m.qualname }} · {{ m.path }}:{{ m.line }}</a> ({{ m.length }} lines)</div>{% endfor %}</div>{% empty %}<p class="muted">None found.</p>{% endfor %}</div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+  <div class="card"><h2>Most complex functions</h2><div class="scroll"><table class="t"><tr><th>Function</th><th class="num">McCabe</th><th class="num">Nesting</th><th class="num">Lines</th><th class="num">Params</th></tr>
+    {% for s in complex %}<tr><td><a href="{% url 'explorer' project.id %}?file={{ s.file.path|urlencode }}&line={{ s.line }}">{{ s.qualname }}</a><div class="small faint path">{{ s.file.path }}</div></td>
+    <td class="num" {% if s.metrics.complexity > 10 %}style="color:var(--amber)"{% endif %}>{{ s.metrics.complexity }}</td><td class="num">{{ s.metrics.nesting }}</td><td class="num">{{ s.metrics.length }}</td><td class="num">{{ s.metrics.params }}</td></tr>{% endfor %}</table></div></div>
+  <div class="card"><h2>Highly coupled files</h2><div class="scroll"><table class="t"><tr><th>File</th><th class="num">Imported by</th><th class="num">Imports</th></tr>
+    {% for f in coupled %}<tr><td><a class="path" href="{% url 'dependencies' project.id %}?file={{ f.path|urlencode }}">{{ f.path }}</a></td><td class="num">{{ f.metrics.fan_in }}</td><td class="num">{{ f.metrics.fan_out }}</td></tr>{% endfor %}</table></div></div>
+  <div class="card"><h2>Largest files</h2><div class="scroll"><table class="t"><tr><th>File</th><th class="num">Lines</th><th class="num">SLOC</th><th class="num">Functions</th><th class="num">Classes</th></tr>
+    {% for f in large %}<tr><td><a class="path" href="{% url 'explorer' project.id %}?file={{ f.path|urlencode }}">{{ f.path }}</a></td><td class="num">{{ f.loc }}</td><td class="num">{{ f.sloc }}</td><td class="num">{{ f.metrics.functions }}</td><td class="num">{{ f.metrics.classes }}</td></tr>{% endfor %}</table></div></div>
+  <div class="card"><h2>Longest / deepest functions</h2><div class="scroll"><table class="t"><tr><th>Function</th><th class="num">Lines</th></tr>
+    {% for s in long %}<tr><td><a href="{% url 'explorer' project.id %}?file={{ s.file.path|urlencode }}&line={{ s.line }}">{{ s.qualname }}</a></td><td class="num">{{ s.metrics.length }}</td></tr>{% endfor %}</table></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script><script src="{% static 'js/charts-init.js' %}"></script>{% endblock %}

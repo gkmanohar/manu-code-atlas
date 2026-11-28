@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ project.name }} · Code Map{% endblock %}
+{% block mainclass %}flush{% endblock %}
+{% block content %}
+<div class="gws" id="gws" data-endpoint="{% url 'api_graph' project.id %}" data-node="{% url 'api_node' project.id %}" data-rels="{% url 'api_relations' project.id %}"
+     data-search="{% url 'api_search' project.id %}" data-explorer="{% url 'explorer' project.id %}" data-impact="{% url 'impact' project.id %}"
+     data-layouts="{% url 'api_layouts' project.id %}" data-view="map" data-scan="{{ request.GET.scan|default:'' }}"
+     data-init-level="{{ request.GET.level|default:'package' }}" data-init-prefix="{{ request.GET.prefix|default:'' }}" data-init-focus="{{ request.GET.focus|default:'' }}">
+  <aside>{% include "core/_graph_controls.html" %}</aside>
+  <div class="stage"><div id="cy" role="img" aria-label="Interactive code map"></div>
+    <div class="stage-notes" id="g-notes"></div>
+    <div class="stage-legend"><div class="legend"><span><i class="dot" style="background:var(--verified)"></i>verified</span><span><i class="dot" style="background:var(--high)"></i>high</span><span><i class="dot" style="background:var(--low)"></i>low</span><span><i class="dot" style="background:var(--unresolved)"></i>unresolved</span><span><i class="dot" style="background:transparent;border:2px solid var(--red)"></i>file in a cycle</span></div></div>
+    <div class="stage-tools"><button class="btn sm" id="g-fit" type="button">Fit</button><button class="btn sm" id="g-png" type="button">Export PNG</button><button class="btn sm" id="g-json" type="button">Export JSON</button></div>
+  </div>
+  <aside class="insp">{% include "core/_inspector.html" %}</aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/cytoscape/cytoscape.min.js' %}"></script><script src="{% static 'js/graph.js' %}"></script>{% endblock %}

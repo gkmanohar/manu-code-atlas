@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} · Coverage{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Analysis Coverage</h1><p>What the analyzer could and could not establish for scan #{{ scan.number }}. Parser failures are reported, never hidden.</p></div></div>
+<div class="grid g4">{% with c=scan.coverage %}
+<a class="card kpi" href="?status=parsed" style="color:inherit"><span>Parsed</span><b>{{ c.files_parsed }}</b></a>
+<a class="card kpi" href="?status=partial" style="color:inherit"><span>Partially parsed</span><b>{{ c.files_partially_parsed }}</b><small>syntax errors; extraction may be incomplete</small></a>
+<a class="card kpi" href="?status=failed" style="color:inherit"><span>Failed</span><b>{{ c.files_failed }}</b></a>
+<a class="card kpi" href="?status=unsupported" style="color:inherit"><span>Unsupported language</span><b>{{ c.files_unsupported_language }}</b><small>{{ c.unsupported_languages|join:", " }}</small></a>
+<a class="card kpi" href="?status=skipped" style="color:inherit"><span>Skipped</span><b>{{ c.files_skipped }}</b><small>too large, binary or unreadable</small></a>
+<div class="card kpi"><span>Excluded directories</span><b>{{ c.excluded_directories }}</b></div>
+<div class="card kpi"><span>Unresolved relations</span><b>{{ c.unresolved_relations }}</b></div>
+<div class="card kpi"><span>Calls on unknown receivers</span><b>{{ c.calls_with_unknown_receiver }}</b><small>not stored as edges</small></div>
+{% endwith %}</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h2>Files {% if status %}<span class="badge">{{ status }}</span> <a class="small" href="?">all</a>{% endif %}</h2><div class="scroll"><table class="t"><tr><th>Path</th><th>Language</th><th>Status</th><th>Reason</th></tr>
+{% for f in files %}<tr><td><a class="path" href="{% url 'explorer' project.id %}?file={{ f.path|urlencode }}">{{ f.path }}</a></td><td>{{ f.language }}</td><td><span class="badge {{ f.status }}">{{ f.status }}</span></td><td class="small muted">{{ f.reason }}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Diagnostics &amp; limitations</h2><div class="scroll"><table class="t">
+{% for d in diags %}<tr><td><span class="badge {% if d.severity == 'error' %}failed{% endif %}">{{ d.severity }}</span></td><td><a class="path small" href="{% url 'explorer' project.id %}?file={{ d.file.path|urlencode }}&line={{ d.line }}">{{ d.file.path }}:{{ d.line }}</a></td><td class="small">{{ d.message }}</td></tr>{% empty %}<tr><td class="muted">None.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Unresolved relations</h2><div class="scroll"><table class="t">
+{% for r in unresolved %}<tr><td>{{ r.kind }}</td><td><a class="path small" href="{% url 'explorer' project.id %}?file={{ r.src_file.path|urlencode }}&line={{ r.line }}">{{ r.src_file.path }}:{{ r.line }}</a></td><td class="path small">{{ r.target_text }}</td><td class="small muted">{{ r.reason }}</td></tr>{% empty %}<tr><td class="muted">None.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Excluded &amp; skipped paths</h2><div class="scroll">{% for d in scan.discovery.excluded_dirs %}<div class="small"><span class="path">{{ d.path }}</span> <span class="faint">rule {{ d.rule }}</span></div>{% endfor %}{% for d in scan.discovery.skipped %}<div class="small"><span class="path">{{ d.path }}</span> <span class="faint">{{ d.reason }}</span></div>{% endfor %}</div></div>
+</div>
+{% endblock %}

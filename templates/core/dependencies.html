@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load atlas %}
+{% block title %}{{ project.name }} · Dependencies{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Dependency Intelligence</h1><p>File-level dependencies from resolved imports and re-exports, with direct and transitive closure. Symbol-level relations are listed per file.</p></div>
+<form method="get" class="row">{% if request.GET.scan %}<input type="hidden" name="scan" value="{{ request.GET.scan }}">{% endif %}
+<input type="text" name="file" value="{{ file }}" list="files" placeholder="Choose a file" style="width:380px"><datalist id="files">{% for f in all_files %}<option value="{{ f }}">{% endfor %}</datalist><button class="btn primary">Analyze</button>{% if file %}<a class="btn" href="?">All files</a>{% endif %}</form></div>
+{% if file %}
+<div class="grid g2">
+  <div class="card"><h2>What <span class="path">{{ file|basename }}</span> depends on</h2><p class="small muted">Transitive imports; depth 1 = direct.</p>
+    <table class="t">{% for p, d in depends_on %}<tr><td><a class="path" href="?file={{ p|urlencode }}">{{ p }}</a></td><td class="num"><span class="badge">{% if d == 1 %}direct{% else %}depth {{ d }}{% endif %}</span></td></tr>{% empty %}<tr><td class="muted">No resolved internal dependencies.</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>What depends on <span class="path">{{ file|basename }}</span></h2><p class="small muted">Files that import it directly or through a chain.</p>
+    <table class="t">{% for p, d in depended_by %}<tr><td><a class="path" href="?file={{ p|urlencode }}">{{ p }}</a></td><td class="num"><span class="badge">{% if d == 1 %}direct{% else %}depth {{ d }}{% endif %}</span></td></tr>{% empty %}<tr><td class="muted">Nothing imports this file (by resolved relations).</td></tr>{% endfor %}</table></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+  <div class="card"><h2>Outgoing relations ({{ out_rels|length }})</h2><div class="scroll"><table class="t"><tr><th>Line</th><th>Kind</th><th>From</th><th>Target</th><th>Conf.</th></tr>
+  {% for r in out_rels %}<tr><td class="num"><a href="{% url 'explorer' project.id %}?file={{ file|urlencode }}&line={{ r.line }}">{{ r.line }}</a></td><td>{{ r.kind }}</td><td class="small">{{ r.src_symbol.qualname|default:"" }}</td>
+  <td>{% if r.dst_file %}<a class="path" href="{% url 'explorer' project.id %}?file={{ r.dst_file.path|urlencode }}{% if r.dst_line %}&line={{ r.dst_line }}{% endif %}">{{ r.dst_symbol.qualname|default:r.dst_file.path }}</a>{% else %}<span class="path">{{ r.target_text }}</span> <span class="faint small">{{ r.scope }}</span>{% endif %}<div class="small faint">{{ r.reason|truncatechars:110 }}</div></td><td><span class="badge {{ r.confidence }}">{{ r.confidence }}</span></td></tr>{% endfor %}</table></div></div>
+  <div class="card"><h2>Incoming relations ({{ in_rels|length }})</h2><div class="scroll"><table class="t"><tr><th>Source</th><th>Kind</th><th>Target</th><th>Conf.</th></tr>
+  {% for r in in_rels %}<tr><td><a class="path" href="{% url 'explorer' project.id %}?file={{ r.src_file.path|urlencode }}&line={{ r.line }}">{{ r.src_file.path }}:{{ r.line }}</a><div class="small faint">{{ r.src_symbol.qualname|default:"" }}</div></td><td>{{ r.kind }}</td><td class="small">{{ r.dst_symbol.qualname|default:"(file)" }}</td><td><span class="badge {{ r.confidence }}">{{ r.confidence }}</span></td></tr>{% endfor %}</table></div></div>
+</div>
+{% else %}
+<div class="grid g2">
+  <div class="card"><h2>Dependency cycles ({{ cycles|length }})</h2><p class="small muted">Strongly connected components of the file import graph (Tarjan). Each line shows one concrete cycle.</p>
+    {% for c in cycles %}<div class="chain" style="margin-bottom:8px">{% for p in c %}<b><a href="?file={{ p|urlencode }}">{{ p }}</a></b>{% if not forloop.last %} → {% endif %}{% endfor %}</div>{% empty %}<p class="muted">No import cycles found.</p>{% endfor %}</div>
+  <div class="card"><h2>Coupling (fan-in + fan-out)</h2><div class="scroll"><table class="t"><tr><th>File</th><th class="num">In</th><th class="num">Out</th></tr>
+    {% for r in coupling %}<tr><td><a class="path" href="?file={{ r.path|urlencode }}">{{ r.path }}</a></td><td class="num">{{ r.fan_in }}</td><td class="num">{{ r.fan_out }}</td></tr>{% endfor %}</table></div></div>
+  <div class="card"><h2>External packages</h2><table class="t"><tr><th>Package</th><th class="num">Import statements</th></tr>{% for name, n in external %}<tr><td class="path">{{ name }}</td><td class="num">{{ n }}</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>Unresolved imports</h2><p class="small muted">Imports whose target could not be found in the project, the standard library, Node built-ins or declared dependencies.</p>
+    <div class="scroll"><table class="t">{% for r in unresolved_imports %}<tr><td><a class="path" href="{% url 'explorer' project.id %}?file={{ r.src_file.path|urlencode }}&line={{ r.line }}">{{ r.src_file.path }}:{{ r.line }}</a></td><td class="path">{{ r.target_text }}</td><td class="small muted">{{ r.reason }}</td></tr>{% empty %}<tr><td class="muted">None.</td></tr>{% endfor %}</table></div></div>
+</div>
+{% endif %}
+{% endblock %}

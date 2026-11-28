@@ -1,0 +1,23 @@
+{% if active_job %}
+<section class="card scan-wait" data-scan-wait data-endpoint="{% url 'api_jobs' %}?project={{ project.id }}" data-job="{{ active_job.id }}">
+  <div class="sw-top">
+    <div class="sw-orbit" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+    <div class="sw-text">
+      <p class="cc-kicker">Scanning {{ project.name }}</p>
+      <h1 class="sw-pct"><span data-sw-pct>{{ active_job.progress }}</span><sup>%</sup></h1>
+      <p class="sw-msg" data-sw-msg role="status" aria-live="polite">{{ active_job.message|default:"Waiting for the background worker" }}</p>
+    </div>
+  </div>
+  <div class="sw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ active_job.progress }}" data-sw-bar><i style="width:{{ active_job.progress }}%"></i></div>
+  <ol class="sw-steps">
+    <li data-from="0">Queued</li><li data-from="2">Find files</li><li data-from="8">Parse source</li><li data-from="70">Resolve relations</li>
+    <li data-from="80">Frameworks</li><li data-from="86">Cycles and metrics</li><li data-from="96">Save results</li>
+  </ol>
+  <div class="sw-note" data-sw-note hidden></div>
+  <p class="small faint sw-foot">This page updates by itself and opens the results when the scan finishes.</p>
+</section>
+{% else %}
+<div class="card empty">{% include "icons.html" with i="art" %}<h2>No completed scan yet</h2>
+{% with last=scans.0 %}{% if last and last.status == 'failed' %}<div class="alert error">Last scan failed: {{ last.error }}</div>{% endif %}{% endwith %}
+{% if not read_only %}<form method="post" action="{% url 'start_scan' project.id %}">{% csrf_token %}<button class="btn primary">Scan now</button></form>{% endif %}</div>
+{% endif %}

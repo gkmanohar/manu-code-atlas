@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} · Settings{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Project Settings</h1><p class="path">{{ project.root_path }}</p></div></div>
+<div class="grid g2">
+{% if read_only %}<div class="card"><h2>Read-only demo</h2><p class="muted">Project settings can be changed in the copy of Atlas you run on your computer.</p></div>{% else %}<form method="post" class="card">{% csrf_token %}<input type="hidden" name="action" value="save">
+<div class="field"><label for="n">Name</label><input id="n" type="text" name="name" value="{{ project.name }}"></div>
+<div class="field"><label for="w">Workspace</label><input id="w" type="text" name="workspace" value="{{ project.workspace }}"></div>
+<div class="field"><label for="e">Exclusion rules (one glob per line, matched against folder names)</label><textarea id="e" name="excludes" rows="14">{{ excludes }}</textarea></div>
+<p class="small muted">Remove a line to include that folder (for example <code>dist</code> when it holds hand-written code). Changes apply on the next scan.</p>
+<button class="btn primary">Save</button></form>{% endif %}
+<div class="grid" style="align-content:start">
+{% if zip_report %}<div class="card"><h2>ZIP import report</h2><p class="small">{{ zip_report.extracted }} of {{ zip_report.entries }} entries extracted.</p>{% for s in zip_report.skipped %}<div class="small"><span class="path">{{ s.path }}</span> <span class="faint">{{ s.reason }}</span></div>{% endfor %}</div>{% endif %}
+<div class="card"><h2>Safety</h2><ul class="small muted" style="padding-left:16px;margin:0"><li>Project files are only read. Nothing is executed, installed or built.</li><li>Symlinks pointing outside the project are not followed.</li><li>Git is used read-only (<code>log</code>, <code>status</code>, <code>rev-parse</code>).</li></ul></div>
+{% if not read_only %}<form method="post" class="card">{% csrf_token %}<input type="hidden" name="action" value="delete"><h2>Remove project</h2>
+<p class="small muted">Deletes scans and analysis from Atlas. {% if project.source_kind == 'zip' %}The extracted ZIP copy is deleted too.{% else %}Your directory on disk is not touched.{% endif %}</p>
+<button class="btn danger" data-confirm="Remove {{ project.name }} and all its scans from Atlas?">Remove from Atlas</button></form>{% endif %}</div>
+</div>
+{% endblock %}

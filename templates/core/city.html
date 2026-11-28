@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ project.name }} · Codebase City{% endblock %}
+{% block mainclass %}flush{% endblock %}
+{% block content %}
+<div class="gws" style="grid-template-columns:260px 1fr">
+<aside><h3 style="margin-top:0">Codebase City</h3><p class="small muted">Optional 3D view. Districts = top-level folders. Each building is one analyzed file: footprint ∝ √lines, height ∝ lines, colour = language or complexity. Arcs = folder-level imports. All values are measured.</p>
+<div class="field"><label for="c-color">Colour by</label><select id="c-color"><option value="lang">Language</option><option value="cc">Max complexity</option></select></div>
+<div class="field"><label for="c-lang">Language filter</label><select id="c-lang"><option value="">all</option>{% for l in scan.stats.source_languages %}<option value="{{ l }}">{{ l }}</option>{% endfor %}</select></div>
+<label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" id="c-links" checked> show dependency arcs</label>
+<div class="row" style="margin-top:10px"><button class="btn sm" id="c-reset" type="button">Reset view</button></div>
+<hr><div id="c-info" class="small muted">Hover a building for details; click to inspect; double-click a district to enter it.</div>
+<p class="small faint" style="margin-top:12px">For engineering decisions the 2D Code Map is more precise.</p></aside>
+<div class="stage"><div id="city" data-src="{% url 'api_city' project.id %}{% if request.GET.scan %}?scan={{ request.GET.scan }}{% endif %}" data-explorer="{% url 'explorer' project.id %}" data-deps="{% url 'dependencies' project.id %}"></div><div class="city-tip" id="c-tip"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{% static 'js/city.js' %}"></script>
+{% endblock %}

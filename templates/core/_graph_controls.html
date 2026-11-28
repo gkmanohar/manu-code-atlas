@@ -1,0 +1,28 @@
+<div class="ctl">
+  <h3 style="margin-top:0">View</h3>
+  <div class="field"><label for="g-level">Level</label>
+    <select id="g-level"><option value="package">Folders (aggregated)</option><option value="file">Files</option><option value="symbol">Classes &amp; functions</option></select></div>
+  <div class="field" id="g-depth-wrap"><label for="g-depth">Folder depth</label><select id="g-depth"><option>1</option><option>2</option><option>3</option></select></div>
+  <div class="field"><label for="g-prefix">Limit to folder</label><input type="text" id="g-prefix" placeholder="e.g. frontend/src"></div>
+  <div class="field"><label for="g-focus">Focus node (search)</label><input type="search" id="g-focus" placeholder="file path or symbol" autocomplete="off" list="g-focus-list"><datalist id="g-focus-list"></datalist></div>
+  <div class="row"><div class="field" style="flex:1"><label for="g-hops">Neighbourhood depth</label><select id="g-hops"><option>1</option><option>2</option><option>3</option></select></div>
+  <button class="btn sm" id="g-clear-focus" type="button" style="margin-top:8px">Clear</button></div>
+  <h3>Relationships</h3>
+  <div class="checks" id="g-kinds">
+    <label><input type="checkbox" value="imports" checked>imports</label><label><input type="checkbox" value="reexports" checked>re-exports</label>
+    <label><input type="checkbox" value="calls" checked>calls</label><label><input type="checkbox" value="inherits" checked>inherits</label>
+    <label><input type="checkbox" value="implements" checked>implements</label><label><input type="checkbox" value="references">references</label>
+    <label><input type="checkbox" value="routes_to" checked>routes</label><label><input type="checkbox" value="db_relation" checked>DB relations</label>
+  </div>
+  <div class="field" style="margin-top:8px"><label for="g-conf">Minimum confidence</label>
+    <select id="g-conf"><option value="verified">verified only</option><option value="high">high or better</option><option value="low" selected>low or better</option><option value="unresolved">all (incl. unresolved)</option></select></div>
+  <div class="field"><label for="g-lang">Language</label><select id="g-lang"><option value="">all</option>{% for l in languages %}<option value="{{ l }}">{{ l }}</option>{% endfor %}</select></div>
+  <label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" id="g-external"> show external packages (file level)</label>
+  <h3>Layout</h3>
+  <div class="field"><select id="g-layout"><option value="cose">Force-directed</option><option value="breadthfirst">Layered (top-down)</option><option value="concentric">Concentric by degree</option><option value="circle">Circle</option><option value="grid">Grid</option></select></div>
+  <label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" id="g-hide"> hide unrelated on select</label>
+  {% if scans|length > 1 %}<div class="field" style="margin-top:8px"><label for="g-compare">Compare with scan</label><select id="g-compare"><option value="">—</option>{% for s in scans %}{% if s.status == 'succeeded' and s.number != scan.number %}<option value="{{ s.number }}">#{{ s.number }}</option>{% endif %}{% endfor %}</select></div>{% endif %}
+  <h3>Saved layouts</h3>
+  <div class="row"><input type="text" id="g-layout-name" placeholder="Layout name" style="flex:1"><button class="btn sm" id="g-save" type="button">Save</button></div>
+  <div id="g-saved" style="margin-top:6px">{% for l in layouts %}<div class="row small" style="justify-content:space-between"><a href="#" data-layout="{{ l.id }}">{{ l.name }}</a><span class="faint">{{ l.created_at|date:"M d" }}</span></div>{% empty %}<p class="small faint">None yet.</p>{% endfor %}</div>
+</div>

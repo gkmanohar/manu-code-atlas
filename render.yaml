@@ -1,0 +1,19 @@
+# Render blueprint for the full app. New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: manu-code-atlas
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid instance on Render
+    disk:
+      name: atlas-data
+      mountPath: /data
+      sizeGB: 2
+    envVars:
+      - key: ATLAS_ACCESS_TOKEN
+        generateValue: true  # open https://<your-app>.onrender.com/?token=<this value>
+      - key: ATLAS_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: ATLAS_CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: ATLAS_SECRET_KEY
+        generateValue: true

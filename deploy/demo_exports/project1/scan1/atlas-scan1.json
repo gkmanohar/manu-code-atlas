@@ -1,0 +1,3585 @@
+{
+ "tool": "MANU Code Atlas",
+ "project": "Demo \u2014 Atlas fixture",
+ "scan": 1,
+ "analyzer_version": "1.0.0",
+ "generated_at": "2026-11-28T07:24:10.585636+00:00",
+ "coverage": {
+  "files_discovered": 36,
+  "files_parsed": 30,
+  "files_partially_parsed": 1,
+  "files_failed": 1,
+  "files_skipped": 0,
+  "files_unsupported_language": 0,
+  "files_not_source": 4,
+  "files_reused_from_cache": 2,
+  "excluded_directories": 2,
+  "unresolved_relations": 6,
+  "calls_with_unknown_receiver": 16,
+  "external_library_calls": 19,
+  "builtin_calls": 3,
+  "dynamic_constructs": 2,
+  "unsupported_languages": []
+ },
+ "stats": {
+  "project_type": "Django web application",
+  "languages": {
+   "python": 19,
+   "typescript": 12,
+   "json": 2,
+   "markdown": 1,
+   "text": 1,
+   "javascript": 1
+  },
+  "source_languages": {
+   "python": 19,
+   "typescript": 12,
+   "javascript": 1
+  },
+  "loc_by_language": {
+   "markdown": 4,
+   "python": 144,
+   "text": 3,
+   "json": 12,
+   "typescript": 74,
+   "javascript": 6
+  },
+  "total_loc": 243,
+  "total_bytes": 5865,
+  "modules": 32,
+  "classes": 9,
+  "functions": 23,
+  "methods": 8,
+  "components": 1,
+  "interfaces": 2,
+  "relations_by_kind": {
+   "imports": 35,
+   "calls": 20,
+   "inherits": 8,
+   "references": 14,
+   "implements": 1,
+   "reexports": 1,
+   "routes_to": 2,
+   "db_relation": 4
+  },
+  "relations_by_confidence": {
+   "verified": 72,
+   "unresolved": 6,
+   "high": 7
+  },
+  "internal_dependencies": 19,
+  "external_dependencies": [
+   "django",
+   "importlib",
+   "os",
+   "path",
+   "react",
+   "sys"
+  ],
+  "cycles": 2,
+  "dead_code_candidates": 21,
+  "duplicate_groups": 1,
+  "analyzer_version": "1.0.0"
+ },
+ "discovery": {
+  "manifests": [
+   {
+    "path": "manage.py",
+    "kind": "Django management script"
+   },
+   {
+    "path": "requirements.txt",
+    "kind": "Python requirements"
+   },
+   {
+    "path": "frontend/package.json",
+    "kind": "npm package"
+   },
+   {
+    "path": "frontend/tsconfig.json",
+    "kind": "TypeScript config"
+   }
+  ],
+  "python_dependencies": [
+   "Django",
+   "requests"
+  ],
+  "js_dependencies": [
+   "react",
+   "typescript"
+  ],
+  "frameworks": [
+   "Django",
+   "React",
+   "TypeScript"
+  ],
+  "entry_points": [
+   {
+    "path": "frontend/src/index.ts",
+    "kind": "package.json main",
+    "detail": "src/index.ts"
+   },
+   {
+    "path": "frontend/src/index.ts",
+    "kind": "conventional entry file",
+    "detail": "named by convention, not verified"
+   },
+   {
+    "path": "manage.py",
+    "kind": "Django manage.py",
+    "detail": ""
+   }
+  ],
+  "package_jsons": {
+   "frontend/package.json": {
+    "name": "atlas-demo-frontend",
+    "main": "src/index.ts"
+   }
+  },
+  "directory_roles": {
+   "catalog/migrations": "database migrations",
+   "frontend/src": "source"
+  },
+  "excluded_dirs": [
+   {
+    "path": ".venv",
+    "rule": ".venv"
+   },
+   {
+    "path": "node_modules",
+    "rule": "node_modules"
+   }
+  ],
+  "skipped": [],
+  "tsconfig_files": [
+   "frontend/tsconfig.json"
+  ],
+  "language_capabilities": {
+   "python": {
+    "parser": "CPython ast (standard library)",
+    "extracts": [
+     "modules",
+     "packages",
+     "imports (absolute, relative, star)",
+     "classes",
+     "functions",
+     "methods",
+     "decorators",
+     "module variables",
+     "calls",
+     "__all__ exports",
+     "Django urlpatterns",
+     "Django model fields"
+    ],
+    "resolves": [
+     "imports to files",
+     "from-import names to definitions",
+     "re-exports (\u22645 hops)",
+     "base classes",
+     "calls through module-level bindings",
+     "self/cls/super() method calls (high confidence)"
+    ],
+    "unresolved": [
+     "calls on objects of unknown type",
+     "dynamic imports with computed names",
+     "getattr/reflection",
+     "monkey-patching",
+     "runtime plugin registration"
+    ],
+    "metrics": [
+     "LOC",
+     "SLOC (tokenize)",
+     "McCabe complexity",
+     "nesting depth",
+     "parameters",
+     "length"
+    ],
+    "status": "supported (tested)"
+   },
+   "javascript": {
+    "parser": "Tree-sitter JavaScript grammar (includes JSX)",
+    "extracts": [
+     "ESM imports/exports",
+     "re-exports",
+     "CommonJS require (literal)",
+     "dynamic import() (literal)",
+     "functions",
+     "arrow functions bound to const",
+     "classes",
+     "methods",
+     "React components (heuristic: capitalised + JSX)",
+     "calls",
+     "JSX element usage"
+    ],
+    "resolves": [
+     "relative specifiers with extension/index probing",
+     "package.json dependencies",
+     "Node built-ins",
+     "named/default/namespace imports to exports",
+     "re-export chains",
+     "extends",
+     "this/super method calls (high)"
+    ],
+    "unresolved": [
+     "module.exports assignments (CommonJS exports are not modelled)",
+     "computed member calls",
+     "calls on objects of unknown type",
+     "non-literal require/import()"
+    ],
+    "metrics": [
+     "LOC",
+     "SLOC (non-comment tokens)",
+     "McCabe-style complexity",
+     "nesting depth",
+     "parameters",
+     "length"
+    ],
+    "status": "supported (tested)"
+   },
+   "typescript": {
+    "parser": "Tree-sitter TypeScript / TSX grammars",
+    "extracts": [
+     "everything listed for JavaScript",
+     "interfaces",
+     "type aliases",
+     "enums",
+     "implements clauses",
+     "type-only imports"
+    ],
+    "resolves": [
+     "everything listed for JavaScript",
+     "tsconfig.json baseUrl and paths",
+     ".js\u2192.ts specifier mapping",
+     "implements / interface extends"
+    ],
+    "unresolved": [
+     "type-level references inside annotations are counted as name usage only, not as edges",
+     "declaration merging",
+     "ambient modules (declare module)"
+    ],
+    "metrics": [
+     "as JavaScript"
+    ],
+    "status": "supported (tested)"
+   }
+  }
+ },
+ "files": [
+  {
+   "path": "README.md",
+   "language": "markdown",
+   "size": 155,
+   "sha256": "e0e88b5dd59a7fada9fe41243e147e9d51ab521ee18a82f8c029079348fbb49f",
+   "loc": 4,
+   "sloc": 0,
+   "status": "not_source",
+   "reason": "",
+   "metrics": {}
+  },
+  {
+   "path": "catalog/__init__.py",
+   "language": "python",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "loc": 0,
+   "sloc": 0,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 0,
+    "sloc": 0,
+    "classes": 0,
+    "functions": 0,
+    "imports": 0,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/base.py",
+   "language": "python",
+   "size": 139,
+   "sha256": "88e585e63b4deedcb5e44b0940f3dcc03059e5e4bf003d8db782d31ff5734b76",
+   "loc": 6,
+   "sloc": 5,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 6,
+    "sloc": 5,
+    "classes": 1,
+    "functions": 2,
+    "imports": 0,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/broken.py",
+   "language": "python",
+   "size": 26,
+   "sha256": "e6938fd8f563665fcaefec05805213a62ed5a1fa7a136aa6aad7c16602ca1da8",
+   "loc": 2,
+   "sloc": 2,
+   "status": "failed",
+   "reason": "",
+   "metrics": {
+    "loc": 2,
+    "sloc": 2,
+    "classes": 0,
+    "functions": 0,
+    "imports": 0,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/cycle_a.py",
+   "language": "python",
+   "size": 68,
+   "sha256": "8a4f78b1a9e29ad46e33efc567507f0a4e745fc7bd2d4bb3485db89d0beac9b7",
+   "loc": 5,
+   "sloc": 3,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 5,
+    "sloc": 3,
+    "classes": 0,
+    "functions": 1,
+    "imports": 1,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "catalog/cycle_b.py",
+   "language": "python",
+   "size": 100,
+   "sha256": "653f943e2491fe49b8d8541550e3d179e078ff8431a3feb6e35960afe0a8b460",
+   "loc": 9,
+   "sloc": 5,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 9,
+    "sloc": 5,
+    "classes": 0,
+    "functions": 2,
+    "imports": 1,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "catalog/helpers.py",
+   "language": "python",
+   "size": 186,
+   "sha256": "584c0ab0b80ea531e241e5cd040d2ef6dfd7f2634f62ffc4526abb2bf00468cd",
+   "loc": 12,
+   "sloc": 8,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 12,
+    "sloc": 8,
+    "classes": 0,
+    "functions": 3,
+    "imports": 0,
+    "max_complexity": 2,
+    "avg_complexity": 1.33,
+    "max_nesting": 1,
+    "fan_in": 1,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/migrations/0001_initial.py",
+   "language": "python",
+   "size": 280,
+   "sha256": "37c3d7cd08c9ddd48cce017736b18ed0c0d02a1a1827376742a2259c8e5add8f",
+   "loc": 8,
+   "sloc": 5,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 8,
+    "sloc": 5,
+    "classes": 1,
+    "functions": 0,
+    "imports": 1,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/migrations/__init__.py",
+   "language": "python",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "loc": 0,
+   "sloc": 0,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 0,
+    "sloc": 0,
+    "classes": 0,
+    "functions": 0,
+    "imports": 0,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/missing_import.py",
+   "language": "python",
+   "size": 66,
+   "sha256": "3ad4cf1065bae65782a982371edd4db9bdfb5421b4fbf0ab1f3a1c1492d7374b",
+   "loc": 2,
+   "sloc": 2,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 2,
+    "sloc": 2,
+    "classes": 0,
+    "functions": 0,
+    "imports": 2,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/models.py",
+   "language": "python",
+   "size": 567,
+   "sha256": "9ac02f95138ee55a7a281989ca923d37e63da0346ffa9b7788f5912f70e3a2f9",
+   "loc": 17,
+   "sloc": 11,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 17,
+    "sloc": 11,
+    "classes": 3,
+    "functions": 0,
+    "imports": 1,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/plugins.py",
+   "language": "python",
+   "size": 114,
+   "sha256": "483e13efce0f6a892ad6e25184ece6a6c36885abf25e54416df40e04fa803793",
+   "loc": 6,
+   "sloc": 4,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 6,
+    "sloc": 4,
+    "classes": 0,
+    "functions": 1,
+    "imports": 1,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/services.py",
+   "language": "python",
+   "size": 435,
+   "sha256": "9439b406d385410174f492a66ffca455b43f9819d02469e596b658b618fd94d2",
+   "loc": 18,
+   "sloc": 13,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 18,
+    "sloc": 13,
+    "classes": 1,
+    "functions": 3,
+    "imports": 3,
+    "max_complexity": 2,
+    "avg_complexity": 1.33,
+    "max_nesting": 1,
+    "fan_in": 1,
+    "fan_out": 3
+   }
+  },
+  {
+   "path": "catalog/text_utils.py",
+   "language": "python",
+   "size": 245,
+   "sha256": "7f23de361e0162226d7c80a356e57337b76855884a4180baf8f457026ea27cfb",
+   "loc": 12,
+   "sloc": 10,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 12,
+    "sloc": 10,
+    "classes": 0,
+    "functions": 2,
+    "imports": 0,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "catalog/urls.py",
+   "language": "python",
+   "size": 185,
+   "sha256": "a1bd0e16892b6c0571b8366fa53f559b339c0c7bb73ae2ea35700c1db5fb34b8",
+   "loc": 8,
+   "sloc": 6,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 8,
+    "sloc": 6,
+    "classes": 0,
+    "functions": 0,
+    "imports": 2,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "catalog/views.py",
+   "language": "python",
+   "size": 512,
+   "sha256": "10155f230d175f95baf498740466976800bcfe5ff297196941e2cef9f8ca9696",
+   "loc": 19,
+   "sloc": 12,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 19,
+    "sloc": 12,
+    "classes": 1,
+    "functions": 3,
+    "imports": 3,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "frontend/package.json",
+   "language": "json",
+   "size": 147,
+   "sha256": "f8515d89f66ecd561ecbf65ea6af554fa02194775e61fede60696454eec5eece",
+   "loc": 3,
+   "sloc": 0,
+   "status": "not_source",
+   "reason": "",
+   "metrics": {}
+  },
+  {
+   "path": "frontend/src/app.tsx",
+   "language": "typescript",
+   "size": 405,
+   "sha256": "6b6ad44b0154cd1df0d545ec5ff24a15198c516b7bc1982fe49631b4919d0eef",
+   "loc": 14,
+   "sloc": 12,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 14,
+    "sloc": 12,
+    "classes": 0,
+    "functions": 2,
+    "imports": 4,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 3
+   }
+  },
+  {
+   "path": "frontend/src/baseCart.ts",
+   "language": "typescript",
+   "size": 106,
+   "sha256": "48539bb8c1c40b934d06b3e19b8228133e9dbe384c1e5cdf068ed8204d5a90aa",
+   "loc": 7,
+   "sloc": 6,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 7,
+    "sloc": 6,
+    "classes": 1,
+    "functions": 1,
+    "imports": 0,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "frontend/src/broken.ts",
+   "language": "typescript",
+   "size": 69,
+   "sha256": "7b44cdf85e88ffd00bb92f893c4d2a7c40a83e9738e22cb89f6a879cd8d86a79",
+   "loc": 2,
+   "sloc": 2,
+   "status": "partial",
+   "reason": "",
+   "metrics": {
+    "loc": 2,
+    "sloc": 2,
+    "classes": 0,
+    "functions": 1,
+    "imports": 0,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "frontend/src/cart.ts",
+   "language": "typescript",
+   "size": 293,
+   "sha256": "d127907a59e685e9dbb617c145ea35edab5823600835bcbc46205d0778ca42d2",
+   "loc": 13,
+   "sloc": 11,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 13,
+    "sloc": 11,
+    "classes": 1,
+    "functions": 2,
+    "imports": 2,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 2
+   }
+  },
+  {
+   "path": "frontend/src/components/Button.tsx",
+   "language": "typescript",
+   "size": 144,
+   "sha256": "9ffde837cc414132860683a2846d283fef2cc5ea0f109ba94e4e6f33c8692f4e",
+   "loc": 5,
+   "sloc": 4,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 5,
+    "sloc": 4,
+    "classes": 0,
+    "functions": 1,
+    "imports": 1,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "frontend/src/index.ts",
+   "language": "typescript",
+   "size": 48,
+   "sha256": "c734f1f119e1ca722766091410b0e3fcf845b286267576ce6672c94be8fce81c",
+   "loc": 3,
+   "sloc": 2,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 3,
+    "sloc": 2,
+    "classes": 0,
+    "functions": 0,
+    "imports": 1,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "frontend/src/legacy.js",
+   "language": "javascript",
+   "size": 164,
+   "sha256": "5c6587e1c04d35316b01b79941a0222ecd7a0ec88b8e7cdbe022c7d9697d8e0a",
+   "loc": 6,
+   "sloc": 5,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 6,
+    "sloc": 5,
+    "classes": 0,
+    "functions": 0,
+    "imports": 2,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "frontend/src/ring1.ts",
+   "language": "typescript",
+   "size": 63,
+   "sha256": "143adb4b4eabf2e99401c4e4944642e42dfc5fc1b8c0e0efea73dedf4862a412",
+   "loc": 2,
+   "sloc": 2,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 2,
+    "sloc": 2,
+    "classes": 0,
+    "functions": 1,
+    "imports": 1,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "frontend/src/ring2.ts",
+   "language": "typescript",
+   "size": 92,
+   "sha256": "661fc3758e1b0bca711dc23da7e1920cda1a8820ccdff1d5e5a635599aa7d030",
+   "loc": 3,
+   "sloc": 3,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 3,
+    "sloc": 3,
+    "classes": 0,
+    "functions": 2,
+    "imports": 1,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "frontend/src/types.ts",
+   "language": "typescript",
+   "size": 115,
+   "sha256": "adaf3d08118ce7adda41ddd4c6b4cebef8bb4f0b72e51eea14c2c7340a2b2f2e",
+   "loc": 7,
+   "sloc": 6,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 7,
+    "sloc": 6,
+    "classes": 0,
+    "functions": 0,
+    "imports": 0,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 1,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "frontend/src/unresolved.ts",
+   "language": "typescript",
+   "size": 232,
+   "sha256": "b85ca40d6696c8cb86184754c94961b3b2e528027a30a54ef3dacfbf5f3e852c",
+   "loc": 8,
+   "sloc": 7,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 8,
+    "sloc": 7,
+    "classes": 0,
+    "functions": 1,
+    "imports": 3,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "frontend/src/utils/format.ts",
+   "language": "typescript",
+   "size": 115,
+   "sha256": "0619a12c4c03752969cf4d84ec567e9110b9ffe15c096b1ef68bbf27d711158b",
+   "loc": 5,
+   "sloc": 4,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 5,
+    "sloc": 4,
+    "classes": 0,
+    "functions": 1,
+    "imports": 1,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 2,
+    "fan_out": 1
+   }
+  },
+  {
+   "path": "frontend/src/utils/math.ts",
+   "language": "typescript",
+   "size": 111,
+   "sha256": "9edd91e1e5bde03dbaaf7dc5f22b302c4235ffb523395bc005c0d77e14b98119",
+   "loc": 5,
+   "sloc": 4,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 5,
+    "sloc": 4,
+    "classes": 0,
+    "functions": 2,
+    "imports": 0,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 2,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "frontend/tsconfig.json",
+   "language": "json",
+   "size": 179,
+   "sha256": "ed7fa5fadb7407d65196865debfd8da59a70464a90c96371a745774b21758915",
+   "loc": 9,
+   "sloc": 0,
+   "status": "not_source",
+   "reason": "",
+   "metrics": {}
+  },
+  {
+   "path": "manage.py",
+   "language": "python",
+   "size": 249,
+   "sha256": "08ea95383d7665720bf8845fe955032e4ae4afb3e3ad8f920ae8c246a005c73c",
+   "loc": 12,
+   "sloc": 8,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 12,
+    "sloc": 8,
+    "classes": 0,
+    "functions": 1,
+    "imports": 3,
+    "max_complexity": 1,
+    "avg_complexity": 1.0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "requirements.txt",
+   "language": "text",
+   "size": 21,
+   "sha256": "36f3f0a66c5f080496c4a3fa65d3499e77faba08ed73d0234b86e826436b43d8",
+   "loc": 3,
+   "sloc": 0,
+   "status": "not_source",
+   "reason": "",
+   "metrics": {}
+  },
+  {
+   "path": "shop/__init__.py",
+   "language": "python",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "loc": 0,
+   "sloc": 0,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 0,
+    "sloc": 0,
+    "classes": 0,
+    "functions": 0,
+    "imports": 0,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "shop/settings.py",
+   "language": "python",
+   "size": 138,
+   "sha256": "929a482b9c9f4dd9fe599d416f91ba4b78c402786daa928ab4c40c1b3f83dedb",
+   "loc": 3,
+   "sloc": 3,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 3,
+    "sloc": 3,
+    "classes": 0,
+    "functions": 0,
+    "imports": 0,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 0
+   }
+  },
+  {
+   "path": "shop/urls.py",
+   "language": "python",
+   "size": 96,
+   "sha256": "3a9d3190d0cfe925717e7d2a86d6cdac2e0c3446679dc31ccb382c83320d591c",
+   "loc": 5,
+   "sloc": 4,
+   "status": "parsed",
+   "reason": "",
+   "metrics": {
+    "loc": 5,
+    "sloc": 4,
+    "classes": 0,
+    "functions": 0,
+    "imports": 1,
+    "max_complexity": 0,
+    "avg_complexity": 0,
+    "max_nesting": 0,
+    "fan_in": 0,
+    "fan_out": 1
+   }
+  }
+ ],
+ "symbols": [
+  {
+   "file__path": "catalog/base.py",
+   "kind": "class",
+   "name": "BaseService",
+   "qualname": "BaseService",
+   "line": 1,
+   "end_line": 6,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "length": 6,
+    "methods": 2
+   }
+  },
+  {
+   "file__path": "catalog/base.py",
+   "kind": "method",
+   "name": "tax",
+   "qualname": "BaseService.tax",
+   "line": 2,
+   "end_line": 3,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "catalog/base.py",
+   "kind": "method",
+   "name": "describe",
+   "qualname": "BaseService.describe",
+   "line": 5,
+   "end_line": 6,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "catalog/cycle_a.py",
+   "kind": "function",
+   "name": "ping",
+   "qualname": "ping",
+   "line": 4,
+   "end_line": 5,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "catalog/cycle_b.py",
+   "kind": "function",
+   "name": "pong",
+   "qualname": "pong",
+   "line": 4,
+   "end_line": 5,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "catalog/cycle_b.py",
+   "kind": "function",
+   "name": "back",
+   "qualname": "back",
+   "line": 8,
+   "end_line": 9,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "catalog/helpers.py",
+   "kind": "function",
+   "name": "normalize",
+   "qualname": "normalize",
+   "line": 1,
+   "end_line": 2,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "catalog/helpers.py",
+   "kind": "function",
+   "name": "unused_helper",
+   "qualname": "unused_helper",
+   "line": 5,
+   "end_line": 6,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "catalog/helpers.py",
+   "kind": "function",
+   "name": "factorial",
+   "qualname": "factorial",
+   "line": 9,
+   "end_line": 12,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 2,
+    "nesting": 1,
+    "params": 1,
+    "length": 4
+   }
+  },
+  {
+   "file__path": "catalog/migrations/0001_initial.py",
+   "kind": "class",
+   "name": "Migration",
+   "qualname": "Migration",
+   "line": 5,
+   "end_line": 8,
+   "exported": false,
+   "decorators": [],
+   "bases": [
+    "migrations.Migration"
+   ],
+   "metrics": {
+    "length": 4,
+    "methods": 0
+   }
+  },
+  {
+   "file__path": "catalog/models.py",
+   "kind": "class",
+   "name": "Category",
+   "qualname": "Category",
+   "line": 4,
+   "end_line": 5,
+   "exported": false,
+   "decorators": [],
+   "bases": [
+    "models.Model"
+   ],
+   "metrics": {
+    "length": 2,
+    "methods": 0
+   }
+  },
+  {
+   "file__path": "catalog/models.py",
+   "kind": "class",
+   "name": "Product",
+   "qualname": "Product",
+   "line": 8,
+   "end_line": 11,
+   "exported": false,
+   "decorators": [],
+   "bases": [
+    "models.Model"
+   ],
+   "metrics": {
+    "length": 4,
+    "methods": 0
+   }
+  },
+  {
+   "file__path": "catalog/models.py",
+   "kind": "class",
+   "name": "Review",
+   "qualname": "Review",
+   "line": 14,
+   "end_line": 17,
+   "exported": false,
+   "decorators": [],
+   "bases": [
+    "models.Model"
+   ],
+   "metrics": {
+    "length": 4,
+    "methods": 0
+   }
+  },
+  {
+   "file__path": "catalog/plugins.py",
+   "kind": "function",
+   "name": "load",
+   "qualname": "load",
+   "line": 4,
+   "end_line": 6,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "catalog/services.py",
+   "kind": "function",
+   "name": "list_products",
+   "qualname": "list_products",
+   "line": 6,
+   "end_line": 8,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "catalog/services.py",
+   "kind": "class",
+   "name": "PriceCalculator",
+   "qualname": "PriceCalculator",
+   "line": 11,
+   "end_line": 18,
+   "exported": false,
+   "decorators": [],
+   "bases": [
+    "BaseService"
+   ],
+   "metrics": {
+    "length": 8,
+    "methods": 2
+   }
+  },
+  {
+   "file__path": "catalog/services.py",
+   "kind": "method",
+   "name": "total",
+   "qualname": "PriceCalculator.total",
+   "line": 12,
+   "end_line": 15,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 2,
+    "nesting": 1,
+    "params": 1,
+    "length": 4
+   }
+  },
+  {
+   "file__path": "catalog/services.py",
+   "kind": "method",
+   "name": "label",
+   "qualname": "PriceCalculator.label",
+   "line": 17,
+   "end_line": 18,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "catalog/text_utils.py",
+   "kind": "function",
+   "name": "clean",
+   "qualname": "clean",
+   "line": 1,
+   "end_line": 5,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 5
+   }
+  },
+  {
+   "file__path": "catalog/text_utils.py",
+   "kind": "function",
+   "name": "tidy",
+   "qualname": "tidy",
+   "line": 8,
+   "end_line": 12,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 5
+   }
+  },
+  {
+   "file__path": "catalog/views.py",
+   "kind": "function",
+   "name": "index",
+   "qualname": "index",
+   "line": 7,
+   "end_line": 9,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "catalog/views.py",
+   "kind": "class",
+   "name": "ProductDetailView",
+   "qualname": "ProductDetailView",
+   "line": 12,
+   "end_line": 15,
+   "exported": false,
+   "decorators": [],
+   "bases": [
+    "View"
+   ],
+   "metrics": {
+    "length": 4,
+    "methods": 1
+   }
+  },
+  {
+   "file__path": "catalog/views.py",
+   "kind": "method",
+   "name": "get",
+   "qualname": "ProductDetailView.get",
+   "line": 13,
+   "end_line": 15,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 2,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "catalog/views.py",
+   "kind": "function",
+   "name": "mystery",
+   "qualname": "mystery",
+   "line": 18,
+   "end_line": 19,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 2
+   }
+  },
+  {
+   "file__path": "frontend/src/app.tsx",
+   "kind": "function",
+   "name": "mount",
+   "qualname": "mount",
+   "line": 6,
+   "end_line": 10,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 5
+   }
+  },
+  {
+   "file__path": "frontend/src/app.tsx",
+   "kind": "function",
+   "name": "render",
+   "qualname": "render",
+   "line": 12,
+   "end_line": 14,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 2,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "frontend/src/baseCart.ts",
+   "kind": "class",
+   "name": "BaseCart",
+   "qualname": "BaseCart",
+   "line": 1,
+   "end_line": 7,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "length": 7,
+    "methods": 1
+   }
+  },
+  {
+   "file__path": "frontend/src/baseCart.ts",
+   "kind": "method",
+   "name": "log",
+   "qualname": "BaseCart.log",
+   "line": 4,
+   "end_line": 6,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "frontend/src/broken.ts",
+   "kind": "function",
+   "name": "ok",
+   "qualname": "ok",
+   "line": 1,
+   "end_line": 1,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 1
+   }
+  },
+  {
+   "file__path": "frontend/src/cart.ts",
+   "kind": "class",
+   "name": "Cart",
+   "qualname": "Cart",
+   "line": 4,
+   "end_line": 13,
+   "exported": true,
+   "decorators": [],
+   "bases": [
+    "BaseCart",
+    "Priced"
+   ],
+   "metrics": {
+    "length": 10,
+    "methods": 2
+   }
+  },
+  {
+   "file__path": "frontend/src/cart.ts",
+   "kind": "method",
+   "name": "addItem",
+   "qualname": "Cart.addItem",
+   "line": 5,
+   "end_line": 8,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 4
+   }
+  },
+  {
+   "file__path": "frontend/src/cart.ts",
+   "kind": "method",
+   "name": "total",
+   "qualname": "Cart.total",
+   "line": 10,
+   "end_line": 12,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "frontend/src/components/Button.tsx",
+   "kind": "component",
+   "name": "Button",
+   "qualname": "Button",
+   "line": 3,
+   "end_line": 5,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "frontend/src/ring1.ts",
+   "kind": "function",
+   "name": "one",
+   "qualname": "one",
+   "line": 2,
+   "end_line": 2,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 1
+   }
+  },
+  {
+   "file__path": "frontend/src/ring2.ts",
+   "kind": "function",
+   "name": "two",
+   "qualname": "two",
+   "line": 2,
+   "end_line": 2,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 1
+   }
+  },
+  {
+   "file__path": "frontend/src/ring2.ts",
+   "kind": "function",
+   "name": "loop",
+   "qualname": "loop",
+   "line": 3,
+   "end_line": 3,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 1
+   }
+  },
+  {
+   "file__path": "frontend/src/types.ts",
+   "kind": "interface",
+   "name": "Priced",
+   "qualname": "Priced",
+   "line": 1,
+   "end_line": 3,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "length": 3
+   }
+  },
+  {
+   "file__path": "frontend/src/types.ts",
+   "kind": "interface",
+   "name": "Discounted",
+   "qualname": "Discounted",
+   "line": 5,
+   "end_line": 7,
+   "exported": true,
+   "decorators": [],
+   "bases": [
+    "Priced"
+   ],
+   "metrics": {
+    "length": 3
+   }
+  },
+  {
+   "file__path": "frontend/src/unresolved.ts",
+   "kind": "function",
+   "name": "lazy",
+   "qualname": "lazy",
+   "line": 4,
+   "end_line": 8,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 5
+   }
+  },
+  {
+   "file__path": "frontend/src/utils/format.ts",
+   "kind": "function",
+   "name": "formatPrice",
+   "qualname": "formatPrice",
+   "line": 3,
+   "end_line": 5,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "frontend/src/utils/math.ts",
+   "kind": "function",
+   "name": "add",
+   "qualname": "add",
+   "line": 1,
+   "end_line": 1,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 2,
+    "length": 1
+   }
+  },
+  {
+   "file__path": "frontend/src/utils/math.ts",
+   "kind": "function",
+   "name": "unusedMath",
+   "qualname": "unusedMath",
+   "line": 3,
+   "end_line": 5,
+   "exported": true,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 1,
+    "length": 3
+   }
+  },
+  {
+   "file__path": "manage.py",
+   "kind": "function",
+   "name": "main",
+   "qualname": "main",
+   "line": 5,
+   "end_line": 8,
+   "exported": false,
+   "decorators": [],
+   "bases": [],
+   "metrics": {
+    "complexity": 1,
+    "nesting": 0,
+    "params": 0,
+    "length": 4
+   }
+  }
+ ],
+ "relations": [
+  {
+   "id": 1,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/cycle_a.py",
+   "src_symbol": null,
+   "dst_path": "catalog/cycle_b.py",
+   "dst_symbol": null,
+   "target_text": "catalog",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "'catalog' resolves to catalog/cycle_b.py",
+   "evidence": "from catalog import cycle_b"
+  },
+  {
+   "id": 2,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/cycle_a.py",
+   "src_symbol": "ping",
+   "dst_path": "catalog/cycle_b.py",
+   "dst_symbol": "pong",
+   "target_text": "cycle_b.pong",
+   "line": 5,
+   "dst_line": 4,
+   "method": "python-ast/call-resolution",
+   "reason": "'cycle_b' bound to catalog/cycle_b.py",
+   "evidence": "return cycle_b.pong()"
+  },
+  {
+   "id": 3,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/cycle_b.py",
+   "src_symbol": null,
+   "dst_path": "catalog/cycle_a.py",
+   "dst_symbol": null,
+   "target_text": "catalog",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "'catalog' resolves to catalog/cycle_a.py",
+   "evidence": "from catalog import cycle_a"
+  },
+  {
+   "id": 4,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/cycle_b.py",
+   "src_symbol": "back",
+   "dst_path": "catalog/cycle_a.py",
+   "dst_symbol": "ping",
+   "target_text": "cycle_a.ping",
+   "line": 9,
+   "dst_line": 4,
+   "method": "python-ast/call-resolution",
+   "reason": "'cycle_a' bound to catalog/cycle_a.py",
+   "evidence": "return cycle_a.ping()"
+  },
+  {
+   "id": 5,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/helpers.py",
+   "src_symbol": "factorial",
+   "dst_path": "catalog/helpers.py",
+   "dst_symbol": "factorial",
+   "target_text": "factorial",
+   "line": 12,
+   "dst_line": 9,
+   "method": "python-ast/call-resolution",
+   "reason": "'factorial' bound to catalog/helpers.py",
+   "evidence": "return n * factorial(n - 1)"
+  },
+  {
+   "id": 6,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/migrations/0001_initial.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.db",
+   "line": 2,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "declared in the project's Python dependencies",
+   "evidence": "from django.db import migrations, models"
+  },
+  {
+   "id": 7,
+   "kind": "inherits",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/migrations/0001_initial.py",
+   "src_symbol": "Migration",
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.db.migrations.Migration",
+   "line": 5,
+   "dst_line": null,
+   "method": "python-ast/base-class-resolution",
+   "reason": "base class comes from external module (django.db.migrations.Migration)",
+   "evidence": "class Migration(migrations.Migration):"
+  },
+  {
+   "id": 8,
+   "kind": "imports",
+   "confidence": "unresolved",
+   "scope": "internal",
+   "src_path": "catalog/missing_import.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "catalog.does_not_exist",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "package 'catalog' exists in the project but 'catalog.does_not_exist' was not found",
+   "evidence": "from catalog.does_not_exist import thing"
+  },
+  {
+   "id": 9,
+   "kind": "imports",
+   "confidence": "unresolved",
+   "scope": "unknown",
+   "src_path": "catalog/missing_import.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "yaml_not_declared",
+   "line": 2,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "not found in the project, the standard library or declared dependencies (may be an installed package whose import name differs from its distribution name)",
+   "evidence": "import yaml_not_declared"
+  },
+  {
+   "id": 10,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/models.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.db",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "declared in the project's Python dependencies",
+   "evidence": "from django.db import models"
+  },
+  {
+   "id": 11,
+   "kind": "inherits",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/models.py",
+   "src_symbol": "Category",
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.db.models.Model",
+   "line": 4,
+   "dst_line": null,
+   "method": "python-ast/base-class-resolution",
+   "reason": "base class comes from external module (django.db.models.Model)",
+   "evidence": "class Category(models.Model):"
+  },
+  {
+   "id": 12,
+   "kind": "inherits",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/models.py",
+   "src_symbol": "Product",
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.db.models.Model",
+   "line": 8,
+   "dst_line": null,
+   "method": "python-ast/base-class-resolution",
+   "reason": "base class comes from external module (django.db.models.Model)",
+   "evidence": "class Product(models.Model):"
+  },
+  {
+   "id": 13,
+   "kind": "inherits",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/models.py",
+   "src_symbol": "Review",
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.db.models.Model",
+   "line": 14,
+   "dst_line": null,
+   "method": "python-ast/base-class-resolution",
+   "reason": "base class comes from external module (django.db.models.Model)",
+   "evidence": "class Review(models.Model):"
+  },
+  {
+   "id": 14,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/plugins.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "importlib",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "Python standard library module",
+   "evidence": "import importlib"
+  },
+  {
+   "id": 15,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": null,
+   "dst_path": "catalog/helpers.py",
+   "dst_symbol": null,
+   "target_text": ".",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "'.' resolves to catalog/helpers.py",
+   "evidence": "from . import helpers"
+  },
+  {
+   "id": 16,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": null,
+   "dst_path": "catalog/base.py",
+   "dst_symbol": null,
+   "target_text": ".base",
+   "line": 2,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "'.base' resolves to catalog/base.py",
+   "evidence": "from .base import BaseService"
+  },
+  {
+   "id": 17,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": null,
+   "dst_path": "catalog/base.py",
+   "dst_symbol": "BaseService",
+   "target_text": ".base.BaseService",
+   "line": 2,
+   "dst_line": 1,
+   "method": "python-ast/import-binding",
+   "reason": "imports 'BaseService' defined in catalog/base.py",
+   "evidence": "from .base import BaseService"
+  },
+  {
+   "id": 18,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": null,
+   "dst_path": "catalog/models.py",
+   "dst_symbol": null,
+   "target_text": ".models",
+   "line": 3,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "'.models' resolves to catalog/models.py",
+   "evidence": "from .models import Product"
+  },
+  {
+   "id": 19,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": null,
+   "dst_path": "catalog/models.py",
+   "dst_symbol": "Product",
+   "target_text": ".models.Product",
+   "line": 3,
+   "dst_line": 8,
+   "method": "python-ast/import-binding",
+   "reason": "imports 'Product' defined in catalog/models.py",
+   "evidence": "from .models import Product"
+  },
+  {
+   "id": 20,
+   "kind": "inherits",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": "PriceCalculator",
+   "dst_path": "catalog/base.py",
+   "dst_symbol": "BaseService",
+   "target_text": "BaseService",
+   "line": 11,
+   "dst_line": 1,
+   "method": "python-ast/base-class-resolution",
+   "reason": "base 'BaseService' bound to catalog/base.py:BaseService",
+   "evidence": "class PriceCalculator(BaseService):"
+  },
+  {
+   "id": 21,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": "list_products",
+   "dst_path": "catalog/helpers.py",
+   "dst_symbol": "normalize",
+   "target_text": "helpers.normalize",
+   "line": 7,
+   "dst_line": 1,
+   "method": "python-ast/call-resolution",
+   "reason": "'helpers' bound to catalog/helpers.py",
+   "evidence": "cleaned = helpers.normalize(query)"
+  },
+  {
+   "id": 22,
+   "kind": "calls",
+   "confidence": "high",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": "PriceCalculator.total",
+   "dst_path": "catalog/base.py",
+   "dst_symbol": "BaseService.tax",
+   "target_text": "self.tax",
+   "line": 15,
+   "dst_line": 2,
+   "method": "python-ast/call-resolution",
+   "reason": "self.tax resolved through the class hierarchy of PriceCalculator; a subclass may override it at runtime",
+   "evidence": "return amount + self.tax(amount)"
+  },
+  {
+   "id": 23,
+   "kind": "calls",
+   "confidence": "high",
+   "scope": "internal",
+   "src_path": "catalog/services.py",
+   "src_symbol": "PriceCalculator.label",
+   "dst_path": "catalog/base.py",
+   "dst_symbol": "BaseService.describe",
+   "target_text": "super().describe",
+   "line": 18,
+   "dst_line": 5,
+   "method": "python-ast/call-resolution",
+   "reason": "super().describe resolved to the first project base class defining it (MRO simplified)",
+   "evidence": "return super().describe()"
+  },
+  {
+   "id": 24,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/urls.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.urls",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "declared in the project's Python dependencies",
+   "evidence": "from django.urls import path"
+  },
+  {
+   "id": 25,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/urls.py",
+   "src_symbol": null,
+   "dst_path": "catalog/views.py",
+   "dst_symbol": null,
+   "target_text": ".",
+   "line": 3,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "'.' resolves to catalog/views.py",
+   "evidence": "from . import views"
+  },
+  {
+   "id": 26,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/views.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.shortcuts",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "declared in the project's Python dependencies",
+   "evidence": "from django.shortcuts import render"
+  },
+  {
+   "id": 27,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/views.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.views",
+   "line": 2,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "declared in the project's Python dependencies",
+   "evidence": "from django.views import View"
+  },
+  {
+   "id": 28,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/views.py",
+   "src_symbol": null,
+   "dst_path": "catalog/services.py",
+   "dst_symbol": null,
+   "target_text": ".services",
+   "line": 4,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "'.services' resolves to catalog/services.py",
+   "evidence": "from .services import PriceCalculator, list_products"
+  },
+  {
+   "id": 29,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/views.py",
+   "src_symbol": null,
+   "dst_path": "catalog/services.py",
+   "dst_symbol": "PriceCalculator",
+   "target_text": ".services.PriceCalculator",
+   "line": 4,
+   "dst_line": 11,
+   "method": "python-ast/import-binding",
+   "reason": "imports 'PriceCalculator' defined in catalog/services.py",
+   "evidence": "from .services import PriceCalculator, list_products"
+  },
+  {
+   "id": 30,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/views.py",
+   "src_symbol": null,
+   "dst_path": "catalog/services.py",
+   "dst_symbol": "list_products",
+   "target_text": ".services.list_products",
+   "line": 4,
+   "dst_line": 6,
+   "method": "python-ast/import-binding",
+   "reason": "imports 'list_products' defined in catalog/services.py",
+   "evidence": "from .services import PriceCalculator, list_products"
+  },
+  {
+   "id": 31,
+   "kind": "inherits",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "catalog/views.py",
+   "src_symbol": "ProductDetailView",
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.views.View",
+   "line": 12,
+   "dst_line": null,
+   "method": "python-ast/base-class-resolution",
+   "reason": "base class comes from external module (django.views.View)",
+   "evidence": "class ProductDetailView(View):"
+  },
+  {
+   "id": 32,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/views.py",
+   "src_symbol": "index",
+   "dst_path": "catalog/services.py",
+   "dst_symbol": "list_products",
+   "target_text": "list_products",
+   "line": 8,
+   "dst_line": 6,
+   "method": "python-ast/call-resolution",
+   "reason": "'list_products' bound to catalog/services.py",
+   "evidence": "products = list_products(request.GET.get(\"q\", \"\"))"
+  },
+  {
+   "id": 33,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/views.py",
+   "src_symbol": "ProductDetailView.get",
+   "dst_path": "catalog/services.py",
+   "dst_symbol": "PriceCalculator",
+   "target_text": "PriceCalculator",
+   "line": 14,
+   "dst_line": 11,
+   "method": "python-ast/call-resolution",
+   "reason": "'PriceCalculator' bound to catalog/services.py; instantiation (constructor call)",
+   "evidence": "calc = PriceCalculator()"
+  },
+  {
+   "id": 34,
+   "kind": "calls",
+   "confidence": "unresolved",
+   "scope": "unknown",
+   "src_path": "catalog/views.py",
+   "src_symbol": "mystery",
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "undefined_function",
+   "line": 19,
+   "dst_line": null,
+   "method": "python-ast/call-resolution",
+   "reason": "name is not bound at module level (likely a local variable, parameter or closure)",
+   "evidence": "return undefined_function(request)"
+  },
+  {
+   "id": 35,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "react",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "declared in package.json dependencies",
+   "evidence": "import React from \"react\";"
+  },
+  {
+   "id": 36,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": null,
+   "dst_path": "frontend/src/utils/format.ts",
+   "dst_symbol": null,
+   "target_text": "@utils/format",
+   "line": 2,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "tsconfig paths '@utils/*' \u2192 frontend/src/utils/format.ts (frontend/tsconfig.json)",
+   "evidence": "import { formatPrice, add } from \"@utils/format\";"
+  },
+  {
+   "id": 37,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": null,
+   "dst_path": "frontend/src/utils/format.ts",
+   "dst_symbol": "formatPrice",
+   "target_text": "@utils/format:formatPrice",
+   "line": 2,
+   "dst_line": 3,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'formatPrice'",
+   "evidence": "import { formatPrice, add } from \"@utils/format\";"
+  },
+  {
+   "id": 38,
+   "kind": "references",
+   "confidence": "high",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": null,
+   "dst_path": "frontend/src/utils/math.ts",
+   "dst_symbol": "add",
+   "target_text": "@utils/format:add",
+   "line": 2,
+   "dst_line": 1,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'add' (export * from './math' in frontend/src/utils/format.ts)",
+   "evidence": "import { formatPrice, add } from \"@utils/format\";"
+  },
+  {
+   "id": 39,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": null,
+   "dst_path": "frontend/src/components/Button.tsx",
+   "dst_symbol": null,
+   "target_text": "./components/Button",
+   "line": 3,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "relative specifier resolves to frontend/src/components/Button.tsx",
+   "evidence": "import Button from \"./components/Button\";"
+  },
+  {
+   "id": 40,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": null,
+   "dst_path": "frontend/src/components/Button.tsx",
+   "dst_symbol": "Button",
+   "target_text": "./components/Button:default",
+   "line": 3,
+   "dst_line": 3,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'default'",
+   "evidence": "import Button from \"./components/Button\";"
+  },
+  {
+   "id": 41,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": null,
+   "dst_path": "frontend/src/cart.ts",
+   "dst_symbol": null,
+   "target_text": "./cart",
+   "line": 4,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "relative specifier resolves to frontend/src/cart.ts",
+   "evidence": "import { Cart } from \"./cart\";"
+  },
+  {
+   "id": 42,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": null,
+   "dst_path": "frontend/src/cart.ts",
+   "dst_symbol": "Cart",
+   "target_text": "./cart:Cart",
+   "line": 4,
+   "dst_line": 4,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'Cart'",
+   "evidence": "import { Cart } from \"./cart\";"
+  },
+  {
+   "id": 43,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": "mount",
+   "dst_path": "frontend/src/cart.ts",
+   "dst_symbol": "Cart",
+   "target_text": "Cart",
+   "line": 7,
+   "dst_line": 4,
+   "method": "tree-sitter/call-resolution",
+   "reason": "'Cart' bound to frontend/src/cart.ts; JSX element / instantiation",
+   "evidence": "const cart = new Cart();"
+  },
+  {
+   "id": 44,
+   "kind": "calls",
+   "confidence": "high",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": "mount",
+   "dst_path": "frontend/src/utils/math.ts",
+   "dst_symbol": "add",
+   "target_text": "add",
+   "line": 8,
+   "dst_line": 1,
+   "method": "tree-sitter/call-resolution",
+   "reason": "export * from './math' in frontend/src/utils/format.ts",
+   "evidence": "cart.addItem(add(1, 2));"
+  },
+  {
+   "id": 45,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": "mount",
+   "dst_path": "frontend/src/app.tsx",
+   "dst_symbol": "render",
+   "target_text": "render",
+   "line": 9,
+   "dst_line": 12,
+   "method": "tree-sitter/call-resolution",
+   "reason": "'render' bound to frontend/src/app.tsx",
+   "evidence": "return render(selector, <Button label={formatPrice(cart.total())} />);"
+  },
+  {
+   "id": 46,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": "mount",
+   "dst_path": "frontend/src/components/Button.tsx",
+   "dst_symbol": "Button",
+   "target_text": "Button",
+   "line": 9,
+   "dst_line": 3,
+   "method": "tree-sitter/call-resolution",
+   "reason": "'Button' bound to frontend/src/components/Button.tsx; JSX element / instantiation",
+   "evidence": "return render(selector, <Button label={formatPrice(cart.total())} />);"
+  },
+  {
+   "id": 47,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/app.tsx",
+   "src_symbol": "mount",
+   "dst_path": "frontend/src/utils/format.ts",
+   "dst_symbol": "formatPrice",
+   "target_text": "formatPrice",
+   "line": 9,
+   "dst_line": 3,
+   "method": "tree-sitter/call-resolution",
+   "reason": "'formatPrice' bound to frontend/src/utils/format.ts",
+   "evidence": "return render(selector, <Button label={formatPrice(cart.total())} />);"
+  },
+  {
+   "id": 48,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/cart.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/types.ts",
+   "dst_symbol": null,
+   "target_text": "./types",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "relative specifier resolves to frontend/src/types.ts (type-only import)",
+   "evidence": "import type { Priced } from \"./types\";"
+  },
+  {
+   "id": 49,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/cart.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/types.ts",
+   "dst_symbol": "Priced",
+   "target_text": "./types:Priced",
+   "line": 1,
+   "dst_line": 1,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'Priced'",
+   "evidence": "import type { Priced } from \"./types\";"
+  },
+  {
+   "id": 50,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/cart.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/baseCart.ts",
+   "dst_symbol": null,
+   "target_text": "./baseCart",
+   "line": 2,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "relative specifier resolves to frontend/src/baseCart.ts",
+   "evidence": "import { BaseCart } from \"./baseCart\";"
+  },
+  {
+   "id": 51,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/cart.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/baseCart.ts",
+   "dst_symbol": "BaseCart",
+   "target_text": "./baseCart:BaseCart",
+   "line": 2,
+   "dst_line": 1,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'BaseCart'",
+   "evidence": "import { BaseCart } from \"./baseCart\";"
+  },
+  {
+   "id": 52,
+   "kind": "inherits",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/cart.ts",
+   "src_symbol": "Cart",
+   "dst_path": "frontend/src/baseCart.ts",
+   "dst_symbol": "BaseCart",
+   "target_text": "BaseCart",
+   "line": 4,
+   "dst_line": 1,
+   "method": "tree-sitter/heritage-resolution",
+   "reason": "'BaseCart' bound to frontend/src/baseCart.ts",
+   "evidence": "export class Cart extends BaseCart implements Priced {"
+  },
+  {
+   "id": 53,
+   "kind": "implements",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/cart.ts",
+   "src_symbol": "Cart",
+   "dst_path": "frontend/src/types.ts",
+   "dst_symbol": "Priced",
+   "target_text": "Priced",
+   "line": 4,
+   "dst_line": 1,
+   "method": "tree-sitter/heritage-resolution",
+   "reason": "'Priced' bound to frontend/src/types.ts",
+   "evidence": "export class Cart extends BaseCart implements Priced {"
+  },
+  {
+   "id": 54,
+   "kind": "calls",
+   "confidence": "high",
+   "scope": "internal",
+   "src_path": "frontend/src/cart.ts",
+   "src_symbol": "Cart.addItem",
+   "dst_path": "frontend/src/baseCart.ts",
+   "dst_symbol": "BaseCart.log",
+   "target_text": "this.log",
+   "line": 7,
+   "dst_line": 4,
+   "method": "tree-sitter/call-resolution",
+   "reason": "this.log resolved through the class hierarchy; may be overridden at runtime",
+   "evidence": "this.log(\"added\");"
+  },
+  {
+   "id": 55,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "frontend/src/components/Button.tsx",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "react",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "declared in package.json dependencies",
+   "evidence": "import React from \"react\";"
+  },
+  {
+   "id": 56,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/index.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/app.tsx",
+   "dst_symbol": null,
+   "target_text": "./app",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "relative specifier resolves to frontend/src/app.tsx",
+   "evidence": "import { mount } from \"./app\";"
+  },
+  {
+   "id": 57,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/index.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/app.tsx",
+   "dst_symbol": "mount",
+   "target_text": "./app:mount",
+   "line": 1,
+   "dst_line": 6,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'mount'",
+   "evidence": "import { mount } from \"./app\";"
+  },
+  {
+   "id": 58,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/index.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/app.tsx",
+   "dst_symbol": "mount",
+   "target_text": "mount",
+   "line": 3,
+   "dst_line": 6,
+   "method": "tree-sitter/call-resolution",
+   "reason": "'mount' bound to frontend/src/app.tsx",
+   "evidence": "mount(\"#root\");"
+  },
+  {
+   "id": 59,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "frontend/src/legacy.js",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "path",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/commonjs-require",
+   "reason": "Node.js built-in module",
+   "evidence": "const path = require(\"path\");"
+  },
+  {
+   "id": 60,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/legacy.js",
+   "src_symbol": null,
+   "dst_path": "frontend/src/utils/format.ts",
+   "dst_symbol": null,
+   "target_text": "./utils/format",
+   "line": 2,
+   "dst_line": null,
+   "method": "tree-sitter/commonjs-require",
+   "reason": "relative specifier resolves to frontend/src/utils/format.ts",
+   "evidence": "const { formatPrice } = require(\"./utils/format\");"
+  },
+  {
+   "id": 61,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/legacy.js",
+   "src_symbol": null,
+   "dst_path": "frontend/src/utils/format.ts",
+   "dst_symbol": "formatPrice",
+   "target_text": "./utils/format:formatPrice",
+   "line": 2,
+   "dst_line": 3,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'formatPrice'",
+   "evidence": "const { formatPrice } = require(\"./utils/format\");"
+  },
+  {
+   "id": 62,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/legacy.js",
+   "src_symbol": null,
+   "dst_path": "frontend/src/utils/format.ts",
+   "dst_symbol": "formatPrice",
+   "target_text": "formatPrice",
+   "line": 5,
+   "dst_line": 3,
+   "method": "tree-sitter/call-resolution",
+   "reason": "'formatPrice' bound to frontend/src/utils/format.ts",
+   "evidence": "return path.join(\"a\", formatPrice(v));"
+  },
+  {
+   "id": 63,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/ring1.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/ring2.ts",
+   "dst_symbol": null,
+   "target_text": "./ring2",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "relative specifier resolves to frontend/src/ring2.ts",
+   "evidence": "import { two } from \"./ring2\";"
+  },
+  {
+   "id": 64,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/ring1.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/ring2.ts",
+   "dst_symbol": "two",
+   "target_text": "./ring2:two",
+   "line": 1,
+   "dst_line": 2,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'two'",
+   "evidence": "import { two } from \"./ring2\";"
+  },
+  {
+   "id": 65,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/ring1.ts",
+   "src_symbol": "one",
+   "dst_path": "frontend/src/ring2.ts",
+   "dst_symbol": "two",
+   "target_text": "two",
+   "line": 2,
+   "dst_line": 2,
+   "method": "tree-sitter/call-resolution",
+   "reason": "'two' bound to frontend/src/ring2.ts",
+   "evidence": "export const one = () => two();"
+  },
+  {
+   "id": 66,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/ring2.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/ring1.ts",
+   "dst_symbol": null,
+   "target_text": "./ring1",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "relative specifier resolves to frontend/src/ring1.ts",
+   "evidence": "import { one } from \"./ring1\";"
+  },
+  {
+   "id": 67,
+   "kind": "references",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/ring2.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/ring1.ts",
+   "dst_symbol": "one",
+   "target_text": "./ring1:one",
+   "line": 1,
+   "dst_line": 2,
+   "method": "tree-sitter/import-binding",
+   "reason": "imports 'one'",
+   "evidence": "import { one } from \"./ring1\";"
+  },
+  {
+   "id": 68,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/ring2.ts",
+   "src_symbol": "loop",
+   "dst_path": "frontend/src/ring1.ts",
+   "dst_symbol": "one",
+   "target_text": "one",
+   "line": 3,
+   "dst_line": 2,
+   "method": "tree-sitter/call-resolution",
+   "reason": "'one' bound to frontend/src/ring1.ts",
+   "evidence": "export const loop = () => one();"
+  },
+  {
+   "id": 69,
+   "kind": "inherits",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/types.ts",
+   "src_symbol": "Discounted",
+   "dst_path": "frontend/src/types.ts",
+   "dst_symbol": "Priced",
+   "target_text": "Priced",
+   "line": 5,
+   "dst_line": 1,
+   "method": "tree-sitter/heritage-resolution",
+   "reason": "'Priced' bound to frontend/src/types.ts",
+   "evidence": "export interface Discounted extends Priced {"
+  },
+  {
+   "id": 70,
+   "kind": "imports",
+   "confidence": "unresolved",
+   "scope": "internal",
+   "src_path": "frontend/src/unresolved.ts",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "./missing",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "relative specifier './missing' does not match a project file (extensions and index files tried)",
+   "evidence": "import { ghost } from \"./missing\";"
+  },
+  {
+   "id": 71,
+   "kind": "imports",
+   "confidence": "unresolved",
+   "scope": "unknown",
+   "src_path": "frontend/src/unresolved.ts",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "left-pad",
+   "line": 2,
+   "dst_line": null,
+   "method": "tree-sitter/esm-import",
+   "reason": "bare specifier not declared in package.json and not a project path",
+   "evidence": "import leftPad from \"left-pad\";"
+  },
+  {
+   "id": 72,
+   "kind": "imports",
+   "confidence": "high",
+   "scope": "internal",
+   "src_path": "frontend/src/unresolved.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/utils/math.ts",
+   "dst_symbol": null,
+   "target_text": "./utils/math",
+   "line": 5,
+   "dst_line": null,
+   "method": "tree-sitter/dynamic-import-literal",
+   "reason": "relative specifier resolves to frontend/src/utils/math.ts; loaded lazily with import() at runtime",
+   "evidence": "const mod = await import(\"./utils/math\");"
+  },
+  {
+   "id": 73,
+   "kind": "reexports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "frontend/src/utils/format.ts",
+   "src_symbol": null,
+   "dst_path": "frontend/src/utils/math.ts",
+   "dst_symbol": null,
+   "target_text": "./math",
+   "line": 1,
+   "dst_line": null,
+   "method": "tree-sitter/re-export",
+   "reason": "relative specifier resolves to frontend/src/utils/math.ts",
+   "evidence": "export * from \"./math\";"
+  },
+  {
+   "id": 74,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "manage.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "os",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "Python standard library module",
+   "evidence": "import os"
+  },
+  {
+   "id": 75,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "manage.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "sys",
+   "line": 2,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "Python standard library module",
+   "evidence": "import sys"
+  },
+  {
+   "id": 76,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "manage.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.core.management",
+   "line": 7,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "declared in the project's Python dependencies",
+   "evidence": "from django.core.management import execute_from_command_line"
+  },
+  {
+   "id": 77,
+   "kind": "calls",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "manage.py",
+   "src_symbol": null,
+   "dst_path": "manage.py",
+   "dst_symbol": "main",
+   "target_text": "main",
+   "line": 12,
+   "dst_line": 5,
+   "method": "python-ast/call-resolution",
+   "reason": "'main' bound to manage.py",
+   "evidence": "main()"
+  },
+  {
+   "id": 78,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "external",
+   "src_path": "shop/urls.py",
+   "src_symbol": null,
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "django.urls",
+   "line": 1,
+   "dst_line": null,
+   "method": "python-ast/import-resolution",
+   "reason": "declared in the project's Python dependencies",
+   "evidence": "from django.urls import include, path"
+  },
+  {
+   "id": 79,
+   "kind": "imports",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "shop/urls.py",
+   "src_symbol": null,
+   "dst_path": "catalog/urls.py",
+   "dst_symbol": null,
+   "target_text": "catalog.urls",
+   "line": 4,
+   "dst_line": null,
+   "method": "django/url-include",
+   "reason": "include('catalog.urls') maps to catalog/urls.py",
+   "evidence": "path(\"\", include(\"catalog.urls\")),"
+  },
+  {
+   "id": 80,
+   "kind": "routes_to",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/urls.py",
+   "src_symbol": null,
+   "dst_path": "catalog/views.py",
+   "dst_symbol": "index",
+   "target_text": "views.index",
+   "line": 6,
+   "dst_line": 7,
+   "method": "django/urlpatterns",
+   "reason": "URL '/' dispatches to index",
+   "evidence": "path(\"\", views.index, name=\"index\"),"
+  },
+  {
+   "id": 81,
+   "kind": "routes_to",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/urls.py",
+   "src_symbol": null,
+   "dst_path": "catalog/views.py",
+   "dst_symbol": "ProductDetailView",
+   "target_text": "views.ProductDetailView",
+   "line": 7,
+   "dst_line": 12,
+   "method": "django/urlpatterns",
+   "reason": "URL '/p/<int:pk>/' dispatches to ProductDetailView",
+   "evidence": "path(\"p/<int:pk>/\", views.ProductDetailView.as_view(), name=\"detail\"),"
+  },
+  {
+   "id": 82,
+   "kind": "db_relation",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/models.py",
+   "src_symbol": "Product",
+   "dst_path": "catalog/models.py",
+   "dst_symbol": "Category",
+   "target_text": "category: ForeignKey(Category)",
+   "line": 10,
+   "dst_line": null,
+   "method": "django/model-fields",
+   "reason": "many-to-one via ForeignKey; model name matched in project",
+   "evidence": "category = models.ForeignKey(Category, on_delete=models.CASCADE)"
+  },
+  {
+   "id": 83,
+   "kind": "db_relation",
+   "confidence": "high",
+   "scope": "internal",
+   "src_path": "catalog/models.py",
+   "src_symbol": "Review",
+   "dst_path": "catalog/models.py",
+   "dst_symbol": "Product",
+   "target_text": "product: ForeignKey(catalog.Product)",
+   "line": 15,
+   "dst_line": null,
+   "method": "django/model-fields",
+   "reason": "many-to-one via ForeignKey; model name matched in project via 'app_label.Model' string (app label assumed to equal the directory name)",
+   "evidence": "product = models.ForeignKey(\"catalog.Product\", on_delete=models.CASCADE)"
+  },
+  {
+   "id": 84,
+   "kind": "db_relation",
+   "confidence": "unresolved",
+   "scope": "external",
+   "src_path": "catalog/models.py",
+   "src_symbol": "Review",
+   "dst_path": null,
+   "dst_symbol": null,
+   "target_text": "author: ForeignKey(auth.User)",
+   "line": 16,
+   "dst_line": null,
+   "method": "django/model-fields",
+   "reason": "many-to-one via ForeignKey; target 'auth.User' is outside the project or not resolvable (e.g. auth.User)",
+   "evidence": "author = models.ForeignKey(\"auth.User\", on_delete=models.CASCADE)"
+  },
+  {
+   "id": 85,
+   "kind": "db_relation",
+   "confidence": "verified",
+   "scope": "internal",
+   "src_path": "catalog/models.py",
+   "src_symbol": "Review",
+   "dst_path": "catalog/models.py",
+   "dst_symbol": "Review",
+   "target_text": "parent: ForeignKey(self)",
+   "line": 17,
+   "dst_line": null,
+   "method": "django/model-fields",
+   "reason": "many-to-one via ForeignKey; self-referential relation",
+   "evidence": "parent = models.ForeignKey(\"self\", null=True, on_delete=models.SET_NULL)"
+  }
+ ],
+ "cycles": [
+  [
+   "catalog/cycle_a.py",
+   "catalog/cycle_b.py",
+   "catalog/cycle_a.py"
+  ],
+  [
+   "frontend/src/ring1.ts",
+   "frontend/src/ring2.ts",
+   "frontend/src/ring1.ts"
+  ]
+ ],
+ "routes": [
+  {
+   "pattern": "/",
+   "name": "index",
+   "func": "path",
+   "view": "views.index",
+   "view_kind": "function view",
+   "file": "catalog/urls.py",
+   "line": 6,
+   "evidence": "path(\"\", views.index, name=\"index\"),",
+   "view_path": "catalog/views.py",
+   "view_symbol": "index",
+   "confidence": "verified",
+   "view_line": 7
+  },
+  {
+   "pattern": "/p/<int:pk>/",
+   "name": "detail",
+   "func": "path",
+   "view": "views.ProductDetailView",
+   "view_kind": "class-based view",
+   "file": "catalog/urls.py",
+   "line": 7,
+   "evidence": "path(\"p/<int:pk>/\", views.ProductDetailView.as_view(), name=\"detail\"),",
+   "view_path": "catalog/views.py",
+   "view_symbol": "ProductDetailView",
+   "confidence": "verified",
+   "view_line": 12
+  }
+ ],
+ "db_models": [
+  {
+   "name": "Category",
+   "path": "catalog/models.py",
+   "line": 4,
+   "app": "catalog",
+   "table": "catalog_category",
+   "table_source": "Django default naming (app_label_modelname), not verified against a database",
+   "abstract": false,
+   "fields": [
+    {
+     "name": "name",
+     "type": "CharField",
+     "line": 5
+    }
+   ]
+  },
+  {
+   "name": "Product",
+   "path": "catalog/models.py",
+   "line": 8,
+   "app": "catalog",
+   "table": "catalog_product",
+   "table_source": "Django default naming (app_label_modelname), not verified against a database",
+   "abstract": false,
+   "fields": [
+    {
+     "name": "title",
+     "type": "CharField",
+     "line": 9
+    },
+    {
+     "name": "category",
+     "type": "ForeignKey",
+     "line": 10,
+     "relation": "many-to-one",
+     "target": "Category"
+    },
+    {
+     "name": "price",
+     "type": "DecimalField",
+     "line": 11
+    }
+   ]
+  },
+  {
+   "name": "Review",
+   "path": "catalog/models.py",
+   "line": 14,
+   "app": "catalog",
+   "table": "catalog_review",
+   "table_source": "Django default naming (app_label_modelname), not verified against a database",
+   "abstract": false,
+   "fields": [
+    {
+     "name": "product",
+     "type": "ForeignKey",
+     "line": 15,
+     "relation": "many-to-one",
+     "target": "catalog.Product"
+    },
+    {
+     "name": "author",
+     "type": "ForeignKey",
+     "line": 16,
+     "relation": "many-to-one",
+     "target": "auth.User"
+    },
+    {
+     "name": "parent",
+     "type": "ForeignKey",
+     "line": 17,
+     "relation": "many-to-one",
+     "target": "self"
+    }
+   ]
+  }
+ ],
+ "dead_code_candidates": [
+  {
+   "kind": "import",
+   "path": "catalog/missing_import.py",
+   "qualname": "thing",
+   "line": 1,
+   "reasons": [
+    "'thing' is bound by this import but never read in the file"
+   ],
+   "caveats": [],
+   "strength": "moderate",
+   "category": "import"
+  },
+  {
+   "kind": "import",
+   "path": "catalog/missing_import.py",
+   "qualname": "yaml_not_declared",
+   "line": 2,
+   "reasons": [
+    "'yaml_not_declared' is bound by this import but never read in the file"
+   ],
+   "caveats": [
+    "side-effect import may be intentional"
+   ],
+   "strength": "moderate",
+   "category": "import"
+  },
+  {
+   "kind": "file",
+   "path": "catalog/broken.py",
+   "qualname": "",
+   "line": 1,
+   "reasons": [
+    "no resolved imports of this file from other analyzed files"
+   ],
+   "caveats": [
+    "may be loaded by a framework, a build tool, a script or a dynamic import"
+   ],
+   "strength": "low",
+   "category": "file"
+  },
+  {
+   "kind": "function",
+   "path": "catalog/cycle_b.py",
+   "qualname": "back",
+   "line": 8,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "function",
+   "path": "catalog/helpers.py",
+   "qualname": "unused_helper",
+   "line": 5,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "file",
+   "path": "catalog/missing_import.py",
+   "qualname": "",
+   "line": 1,
+   "reasons": [
+    "no resolved imports of this file from other analyzed files"
+   ],
+   "caveats": [
+    "may be loaded by a framework, a build tool, a script or a dynamic import"
+   ],
+   "strength": "low",
+   "category": "file"
+  },
+  {
+   "kind": "file",
+   "path": "catalog/plugins.py",
+   "qualname": "",
+   "line": 1,
+   "reasons": [
+    "no resolved imports of this file from other analyzed files"
+   ],
+   "caveats": [
+    "may be loaded by a framework, a build tool, a script or a dynamic import"
+   ],
+   "strength": "low",
+   "category": "file"
+  },
+  {
+   "kind": "function",
+   "path": "catalog/plugins.py",
+   "qualname": "load",
+   "line": 4,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "function",
+   "path": "catalog/text_utils.py",
+   "qualname": "clean",
+   "line": 1,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "file",
+   "path": "catalog/text_utils.py",
+   "qualname": "",
+   "line": 1,
+   "reasons": [
+    "no resolved imports of this file from other analyzed files"
+   ],
+   "caveats": [
+    "may be loaded by a framework, a build tool, a script or a dynamic import"
+   ],
+   "strength": "low",
+   "category": "file"
+  },
+  {
+   "kind": "function",
+   "path": "catalog/text_utils.py",
+   "qualname": "tidy",
+   "line": 8,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "function",
+   "path": "catalog/views.py",
+   "qualname": "mystery",
+   "line": 18,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "import",
+   "path": "frontend/src/app.tsx",
+   "qualname": "React",
+   "line": 1,
+   "reasons": [
+    "'React' is bound by this import but never read in the file"
+   ],
+   "caveats": [
+    "the classic JSX runtime needs React in scope even when the name is not read"
+   ],
+   "strength": "low",
+   "category": "import"
+  },
+  {
+   "kind": "function",
+   "path": "frontend/src/broken.ts",
+   "qualname": "ok",
+   "line": 1,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the name appears elsewhere in its own file without a resolved relation",
+    "exported from its module: may be used by code outside the analyzed project",
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "file",
+   "path": "frontend/src/broken.ts",
+   "qualname": "",
+   "line": 1,
+   "reasons": [
+    "no resolved imports of this file from other analyzed files"
+   ],
+   "caveats": [
+    "may be loaded by a framework, a build tool, a script or a dynamic import"
+   ],
+   "strength": "low",
+   "category": "file"
+  },
+  {
+   "kind": "import",
+   "path": "frontend/src/components/Button.tsx",
+   "qualname": "React",
+   "line": 1,
+   "reasons": [
+    "'React' is bound by this import but never read in the file"
+   ],
+   "caveats": [
+    "the classic JSX runtime needs React in scope even when the name is not read"
+   ],
+   "strength": "low",
+   "category": "import"
+  },
+  {
+   "kind": "file",
+   "path": "frontend/src/legacy.js",
+   "qualname": "",
+   "line": 1,
+   "reasons": [
+    "no resolved imports of this file from other analyzed files"
+   ],
+   "caveats": [
+    "may be loaded by a framework, a build tool, a script or a dynamic import"
+   ],
+   "strength": "low",
+   "category": "file"
+  },
+  {
+   "kind": "function",
+   "path": "frontend/src/ring2.ts",
+   "qualname": "loop",
+   "line": 3,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "exported from its module: may be used by code outside the analyzed project",
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "file",
+   "path": "frontend/src/unresolved.ts",
+   "qualname": "",
+   "line": 1,
+   "reasons": [
+    "no resolved imports of this file from other analyzed files"
+   ],
+   "caveats": [
+    "may be loaded by a framework, a build tool, a script or a dynamic import"
+   ],
+   "strength": "low",
+   "category": "file"
+  },
+  {
+   "kind": "function",
+   "path": "frontend/src/unresolved.ts",
+   "qualname": "lazy",
+   "line": 4,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the name appears elsewhere in its own file without a resolved relation",
+    "exported from its module: may be used by code outside the analyzed project",
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  },
+  {
+   "kind": "function",
+   "path": "frontend/src/utils/math.ts",
+   "qualname": "unusedMath",
+   "line": 3,
+   "reasons": [
+    "no resolved incoming calls, references, inheritance or routes",
+    "the identifier does not appear in any other analyzed file"
+   ],
+   "caveats": [
+    "the name appears elsewhere in its own file without a resolved relation",
+    "exported from its module: may be used by code outside the analyzed project",
+    "the project contains 2 file(s) with dynamic imports/reflection"
+   ],
+   "strength": "low",
+   "category": "symbol"
+  }
+ ],
+ "duplicates": [
+  {
+   "language": "python",
+   "members": [
+    {
+     "path": "catalog/text_utils.py",
+     "qualname": "clean",
+     "line": 1,
+     "length": 5
+    },
+    {
+     "path": "catalog/text_utils.py",
+     "qualname": "tidy",
+     "line": 8,
+     "length": 5
+    }
+   ]
+  }
+ ],
+ "limitations": [
+  {
+   "path": "catalog/broken.py",
+   "line": 1,
+   "code": "syntax-error",
+   "message": "SyntaxError: invalid syntax",
+   "severity": "error"
+  },
+  {
+   "path": "catalog/plugins.py",
+   "line": 5,
+   "code": "dynamic-import",
+   "message": "dynamic import with a non-literal module name; target cannot be resolved statically",
+   "severity": "limitation"
+  },
+  {
+   "path": "frontend/src/broken.ts",
+   "line": 2,
+   "code": "syntax-error",
+   "message": "syntax error (Tree-sitter ERROR node); constructs inside are skipped",
+   "severity": "error"
+  },
+  {
+   "path": "frontend/src/unresolved.ts",
+   "line": 6,
+   "code": "dynamic-import",
+   "message": "import() with a non-literal specifier; target unresolved",
+   "severity": "limitation"
+  }
+ ]
+}

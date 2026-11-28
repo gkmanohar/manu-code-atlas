@@ -1,0 +1,112 @@
+{% extends "base.html" %}{% load static atlas %}
+{% block title %}{{ project.name }} · Command Center{% endblock %}
+{% block content %}
+{% if not scan %}{% include "core/_no_scan_inline.html" %}{% else %}{% with c=cc %}
+<div class="wg">
+  <section class="cc-hello">
+    <p class="cc-kicker">Scan #{{ scan.number }} · {{ scan.finished_at|date:"D j M, H:i" }} UTC</p>
+    <h1>{{ project.name }}</h1>
+    <p class="cc-type">{{ scan.stats.project_type }}{% if scan.discovery.frameworks %} using {{ scan.discovery.frameworks|join:", " }}{% endif %}</p>
+    <div class="members"><span>Languages</span>
+      <span class="avs">{% for l in c.langs_full %}<i style="--lc:{{ l.key|langcolor }}" title="{{ l.name }}: {{ l.n }} files">{{ l.short }}</i>{% endfor %}</span></div>
+    <div class="hello-stats">
+      <div><b>{{ scan.coverage.files_parsed|add:scan.coverage.files_partially_parsed }}</b><small>source files</small></div>
+      <div><b>{{ scan.stats.total_loc }}</b><small>lines</small></div>
+      <div><b>{{ scan.duration|floatformat:1 }}<i>s</i></b><small>scan time</small></div>
+    </div>
+    <div class="cc-actions"><a class="btn" href="{% url 'code_map' project.id %}{% scanq %}">{% include "icons.html" with i="graph" %}Open Code Map</a><a class="btn" href="{% url 'docs' project.id %}{% scanq %}">{% include "icons.html" with i="book" %}Docs</a></div>
+    {% if project.is_demo %}<p class="demo-note"><i></i>Demo data: a synthetic fixture with planted problems.</p>{% endif %}
+  </section>
+  <section class="card w-hum">
+    <div class="w-h"><span class="ic ic-v">{% include "icons.html" with i="check" %}</span><h2>Parse coverage</h2></div>
+    <div class="hum">
+      <svg class="ring" width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="{{ c.parse_pct }} percent of source files parsed fully">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9BCFF"/><stop offset="1" stop-color="#6A55E0"/></linearGradient></defs>
+        <circle class="trk" cx="42" cy="42" r="32" fill="none" stroke-width="10"/>
+        <circle cx="42" cy="42" r="32" fill="none" stroke="url(#hg)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ c.parse_pct }} 100" transform="rotate(-90 42 42)"/>
+      </svg>
+      <div class="w-big">{{ c.parse_pct1 }}<sup>%</sup></div>
+    </div>
+    <div class="probs">
+      {% for f in c.problem_files %}<a class="lrow" href="{% url 'explorer' project.id %}?file={{ f.path|urlencode }}"><span class="lr-ic" style="--lc:var(--{% if f.status == 'failed' %}red{% else %}amber{% endif %})">!</span><span class="lr-t"><b>{{ f.path|basename }}</b><small>{{ f.status|capfirst }} parse in {{ f.path|dirname|default:"(root)" }}</small></span><span class="lr-go">›</span></a>{% empty %}<p class="muted">Every source file parsed fully.</p>{% endfor %}
+    </div>
+    <div class="w-foot"><span><i class="dot" style="background:var(--green)"></i>{{ c.parsed }} parsed</span><span><i class="dot" style="background:var(--amber)"></i>{{ c.partial }} partial</span><span><i class="dot" style="background:var(--red)"></i>{{ c.failed }} failed</span></div>
+  </section>
+
+  <section class="card w-bars">
+    <div class="w-h"><span class="ic ic-o">{% include "icons.html" with i="bars" %}</span><h2>Relations by kind</h2><span class="w-total">{{ c.total_rel }}</span></div>
+    <div class="tubes" role="img" aria-label="Relations by kind">
+      {% for k in c.kinds %}<div class="tb{% if k.top %} top{% endif %}" title="{{ k.kind }}: {{ k.n }}">{% if k.top %}<span class="bub">{{ k.n }}</span>{% endif %}<span class="tube"><i style="height:{{ k.h }}%"></i></span><b>{{ k.n }}</b><small>{{ k.kind }}</small></div>{% endfor %}
+    </div>
+  </section>
+
+  <div class="attn2">
+    <a class="card att" href="{% url 'dependencies' project.id %}{% scanq %}"><span class="att-t">Import<br>cycles</span><span class="ic ic-r">{% include "icons.html" with i="refresh" %}</span><b class="att-n">{{ scan.stats.cycles }}</b><span class="att-go">{% if scan.stats.cycles %}Needs a fix{% else %}All clear{% endif %}</span></a>
+    <a class="card att" href="{% url 'dead_code' project.id %}{% scanq %}"><span class="att-t">Unused<br>candidates</span><span class="ic ic-v">{% include "icons.html" with i="ghost" %}</span><b class="att-n">{{ scan.stats.dead_code_candidates }}</b><span class="att-go">Review</span></a>
+    <a class="card att" href="{% url 'coverage' project.id %}{% scanq %}"><span class="att-t">Unresolved<br>references</span><span class="ic ic-o">{% include "icons.html" with i="link" %}</span><b class="att-n">{{ c.unresolved }}</b><span class="att-go">Coverage</span></a>
+    <a class="card att" href="{% url 'quality' project.id %}{% scanq %}"><span class="att-t">Duplicate<br>groups</span><span class="ic ic-g">{% include "icons.html" with i="diff" %}</span><b class="att-n">{{ scan.stats.duplicate_groups }}</b><span class="att-go">Quality</span></a>
+  </div>
+
+  <section class="card w-lang">
+    <div class="w-h"><span class="ic ic-o">{% include "icons.html" with i="code" %}</span><h2>Languages</h2><span class="faint small">{{ c.nsrc }} files</span></div>
+    <div class="segs">{% for l in c.langs_full %}<span class="{% if forloop.first %}on{% endif %}">{{ l.name }} <b>{{ l.n }}</b></span>{% endfor %}</div>
+    <svg class="donut" width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="{{ c.lang_top }} is {{ c.lang_pct }} percent of source files">
+      <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#F7931E"/></linearGradient></defs>
+      <circle class="trk" cx="95" cy="95" r="72" fill="none" stroke-width="22"/>
+      <circle cx="95" cy="95" r="72" fill="none" stroke="url(#dg)" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ c.lang_pct }} 100" transform="rotate(-90 95 95)"/>
+      <circle class="core" cx="95" cy="95" r="52"/>
+      <text x="95" y="100" text-anchor="middle" font-size="32" font-weight="700" letter-spacing="-1">{{ c.lang_pct }}%</text>
+      <text class="sub" x="95" y="121" text-anchor="middle">{{ c.lang_top }}</text>
+    </svg>
+    <div class="modes lang-modes">{% for l in c.langs_full %}<div><span class="lr-ic" style="--lc:{{ l.key|langcolor }}">{{ l.short }}</span><b>{{ l.pct }}%</b><small>{{ l.name }}</small></div>{% endfor %}</div>
+  </section>
+
+  <section class="card w-dial">
+    <div class="w-h"><i class="live"></i><div class="w-ht"><h2>Verified relations</h2><small>Confidence of every relation</small></div><a class="ic ic-glass" href="{% url 'coverage' project.id %}{% scanq %}" aria-label="How confidence is decided">{% include "icons.html" with i="info" %}</a></div>
+    <svg class="dial" width="240" height="214" viewBox="0 0 260 232" role="img" aria-label="{{ c.verified }} of {{ c.total_rel }} relations verified, {{ c.verified_pct }} percent">
+      <defs><linearGradient id="vg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6A55E0"/><stop offset=".6" stop-color="#A792FF"/><stop offset="1" stop-color="#F1ECFF"/></linearGradient></defs>
+      {% for t in c.ticks %}<line class="tick{% if t.on %} on{% endif %}" x1="244" y1="130" x2="252" y2="130" transform="rotate({{ t.d }} 130 130)"/>{% endfor %}
+      <circle class="trk" cx="130" cy="130" r="96" fill="none" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(135 130 130)"/>
+      <circle class="dial-v" cx="130" cy="130" r="96" fill="none" stroke="url(#vg)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ c.dial_len }} 100" transform="rotate(135 130 130)"/>
+      <g transform="rotate({{ c.dial_deg }} 130 130)"><circle class="knob" cx="226" cy="130" r="12"/></g>
+      <text x="130" y="138" text-anchor="middle" font-size="46" font-weight="700" letter-spacing="-2">{{ c.verified_pct }}%</text>
+      <text class="sub" x="130" y="164" text-anchor="middle">{{ c.verified }} of {{ c.total_rel }}</text>
+    </svg>
+    <div class="modes">
+      <div><span class="ic ic-glass" style="color:var(--high)">{% include "icons.html" with i="shield" %}</span><b>{{ c.high }}</b><small>High</small></div>
+      <div><span class="ic ic-glass" style="color:var(--low)">{% include "icons.html" with i="pulse" %}</span><b>{{ c.low }}</b><small>Lower</small></div>
+      <div><span class="ic ic-glass" style="color:var(--unresolved)">{% include "icons.html" with i="link" %}</span><b>{{ c.unresolved }}</b><small>Unresolved</small></div>
+    </div>
+  </section>
+</div>
+
+<div class="wg wg-lists">
+  <section class="card">
+    <div class="w-h"><span class="ic ic-v">{% include "icons.html" with i="link" %}</span><h2>Most depended-upon files</h2></div>
+    {% for f in hubs %}<a class="lrow" href="{% url 'dependencies' project.id %}?file={{ f.path|urlencode }}"><span class="lr-ic" style="--lc:{{ f.language|langcolor }}">{{ f.path|basename|slice:":1"|upper }}</span><span class="lr-t"><b>{{ f.path|basename }}</b><small>{{ f.path|dirname|default:"(root)" }}</small></span><span class="lr-n">{{ f.metrics.fan_in }}</span></a>{% empty %}<p class="muted">No internal imports.</p>{% endfor %}
+  </section>
+  <section class="card">
+    <div class="w-h"><span class="ic ic-o">{% include "icons.html" with i="pulse" %}</span><h2>Most complex functions</h2><span class="faint small">McCabe</span></div>
+    {% for s in top_complex %}<a class="lrow" href="{% url 'explorer' project.id %}?file={{ s.file.path|urlencode }}&line={{ s.line }}"><span class="lr-ic kind-ico k-{{ s.kind }}">{{ s.kind|slice:":1"|upper }}</span><span class="lr-t"><b>{{ s.qualname }}</b><small>{{ s.file.path }}</small></span><span class="lr-n">{{ s.metrics.complexity }}</span></a>{% empty %}<p class="muted">No functions found.</p>{% endfor %}
+  </section>
+  <section class="card">
+    <div class="w-h"><span class="ic ic-g">{% include "icons.html" with i="info" %}</span><h2>Project facts</h2><span class="faint small">{{ diag_errors }} diagnostics</span></div>
+    <dl class="facts first">
+      <div><dt>Location</dt><dd class="path">{{ project.root_path }}</dd></div>
+      <div><dt>Size</dt><dd>{{ scan.stats.total_bytes|filesizeformat }}</dd></div>
+      <div><dt>Entry points</dt><dd>{% for e in scan.discovery.entry_points %}<span class="chip">{{ e.path|basename }}</span> {% empty %}None found{% endfor %}</dd></div>
+      <div><dt>Manifests</dt><dd>{% for m in scan.discovery.manifests %}<span class="chip">{{ m.path|basename }}</span> {% endfor %}</dd></div>
+      <div><dt>Git</dt><dd>{% if scan.git.status.available %}{{ scan.git.status.branch }} at {{ scan.git.status.head }}, {{ scan.git.status.commits }} commits{% else %}Not a Git repository{% endif %}</dd></div>
+    </dl>
+  </section>
+</div>
+
+<section class="card" style="margin-top:18px">
+  <div class="w-h"><span class="ic ic-v">{% include "icons.html" with i="diff" %}</span><h2>Scan history</h2><a class="small" href="{% url 'compare' project.id %}">Compare scans</a></div>
+  <table class="t"><tr><th>Scan</th><th>Status</th><th>Finished</th><th class="num">Files</th><th class="num">Relations</th><th class="num">Cycles</th><th></th></tr>
+  {% for s in recent_scans %}<tr><td>#{{ s.number }}</td><td>{% include "core/_badge.html" with v=s.status %}</td><td>{{ s.finished_at|date:"M j, H:i"|default:"—" }}</td>
+  <td class="num">{{ s.coverage.files_discovered|default:"—" }}</td><td class="num">{% if s.stats.relations_by_kind %}{{ s.stats.internal_dependencies }}{% else %}—{% endif %}</td><td class="num">{{ s.stats.cycles|default:"0" }}</td>
+  <td class="right">{% if s.status == 'succeeded' %}<a href="?scan={{ s.number }}">Open</a>{% else %}<span class="muted small">{{ s.error|truncatechars:80 }}</span>{% endif %}</td></tr>{% endfor %}</table>
+</section>
+{% endwith %}{% endif %}
+{% endblock %}

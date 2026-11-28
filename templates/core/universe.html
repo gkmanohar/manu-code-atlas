@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load atlas %}
+{% block title %}{{ project.name }} · Universe{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Project Universe</h1><p>The whole codebase grouped by folder. Start here, then drill into the Code Map. Sizes are measured line counts; roles are inferred from folder names only.</p></div>
+<form class="row" method="get">{% if request.GET.scan %}<input type="hidden" name="scan" value="{{ request.GET.scan }}">{% endif %}<label for="d">Folder depth</label>
+<select id="d" name="depth" data-autosubmit>{% for d in "123" %}<option value="{{ d }}" {% if depth|stringformat:"s" == d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></form></div>
+<div class="grid g2">
+<div class="card"><h2>Folders by size</h2>
+<table class="t"><tr><th style="min-width:120px">Folder</th><th>Languages</th><th class="num">Files</th><th class="num">Analyzed</th><th class="num">Lines</th><th style="width:22%"></th></tr>
+{% with mx=groups.0.loc %}{% for g in groups %}<tr>
+<td><a class="path" href="{% url 'code_map' project.id %}?level=file&prefix={{ g.name|urlencode }}">{{ g.name }}</a>{% if roles|get:g.name %}<div class="small faint">{{ roles|get:g.name }}</div>{% endif %}</td>
+<td>{% for l, n in g.langs %}<span class="chip"><i class="lang-dot" style="background:{{ l|langcolor }}"></i>{{ l }} {{ n }}</span> {% endfor %}</td>
+<td class="num">{{ g.files }}</td><td class="num">{{ g.analyzed }}</td><td class="num">{{ g.loc }}</td>
+<td><div class="bar"><i style="width:{% widthratio g.loc mx 100 %}%"></i></div></td></tr>{% endfor %}{% endwith %}</table></div>
+<div class="grid" style="align-content:start">
+<div class="card"><h2>Entry points</h2>{% for e in entry_points %}<div class="row" style="margin-bottom:6px"><a class="path" href="{% url 'explorer' project.id %}?file={{ e.path|urlencode }}">{{ e.path }}</a><span class="badge">{{ e.kind }}</span>{% if e.detail %}<span class="small muted">{{ e.detail }}</span>{% endif %}</div>{% empty %}<p class="muted">No entry point detected from manifests or conventional names.</p>{% endfor %}</div>
+<div class="card"><h2>Architecture overview</h2><p class="muted small">Folder-level dependency graph (aggregated imports). Open it interactively in the Code Map.</p>
+<div style="height:360px;position:relative;border:1px solid var(--rim);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 1px 1px,var(--sep-2) 1px,transparent 1.2px) 0 0/22px 22px,var(--glass)"><div id="cy" data-mini="1" data-endpoint="{% url 'api_graph' project.id %}{% if request.GET.scan %}?scan={{ request.GET.scan }}{% endif %}" data-depth="{{ depth }}"></div></div></div>
+<div class="card"><h2>External packages imported</h2>{% for d in scan.stats.external_dependencies %}<span class="chip">{{ d }}</span> {% empty %}<p class="muted">None.</p>{% endfor %}</div>
+</div></div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'vendor/cytoscape/cytoscape.min.js' %}"></script><script src="{% static 'js/graph.js' %}"></script>{% endblock %}

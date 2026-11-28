@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load atlas %}
+{% block title %}{{ project.name }} · Git{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Git Intelligence</h1><p>Read from the local repository with <code>git log</code> only (no pager, hooks or helpers). Contributor names are not shown; only counts per file.</p></div></div>
+{% if not hot.available %}<div class="card empty"><h2>No Git history available</h2><p>{{ hot.reason }}</p><p class="small muted">Register a local clone (with its <code>.git</code> folder) to enable hotspots and co-change analysis. ZIP uploads usually exclude history.</p></div>
+{% else %}
+<div class="grid g4">
+  <div class="card kpi"><span>Commits analyzed</span><b>{{ hot.commits }}</b><small>most recent {{ hot.max_commits }} at most</small></div>
+  <div class="card kpi"><span>Period</span><b style="font-size:16px">{{ hot.first_ts|ts }} → {{ hot.last_ts|ts }}</b></div>
+  <div class="card kpi"><span>Branch</span><b style="font-size:16px">{{ git_status.branch }} @ {{ git_status.head }}</b><small>{{ git_status.modified_files }} modified tracked files</small></div>
+  <div class="card kpi"><span>Files with history</span><b>{{ hot.rows|length }}</b></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+  <div class="card"><h2>Hotspots</h2><p class="small muted">score = commits × max function complexity. Frequent change is not evidence of defects; it marks code worth understanding first.</p>
+    <div class="scroll"><table class="t"><tr><th>File</th><th class="num">Commits</th><th class="num">Max cc</th><th class="num">Authors</th><th>Last change</th><th class="num">Score</th></tr>
+    {% for r in hot.rows %}<tr><td><a class="path" href="{% url 'explorer' project.id %}?file={{ r.path|urlencode }}">{{ r.path }}</a></td><td class="num">{{ r.commits }}</td><td class="num">{{ r.max_complexity }}</td><td class="num">{{ r.contributors }}</td><td class="small">{{ r.last_change|ts }}</td><td class="num">{{ r.score }}</td></tr>{% endfor %}</table></div></div>
+  <div class="card"><h2>Files that change together</h2><p class="small muted">Pairs modified in the same commit at least twice (commits touching more than 40 files ignored). ratio = together ÷ changes of the less-changed file.</p>
+    <div class="scroll"><table class="t"><tr><th>File A</th><th>File B</th><th class="num">Together</th><th class="num">Ratio</th></tr>
+    {% for c in hot.co_changes %}<tr><td class="path small">{{ c.a }}</td><td class="path small">{{ c.b }}</td><td class="num">{{ c.together }}</td><td class="num">{{ c.ratio }}</td></tr>{% empty %}<tr><td class="muted" colspan="4">No recurring co-changes.</td></tr>{% endfor %}</table></div></div>
+</div>{% endif %}
+{% endblock %}

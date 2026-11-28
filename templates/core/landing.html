@@ -1,0 +1,92 @@
+{% load static %}<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANU Code Atlas: see how your code fits together</title>
+<meta name="description" content="Atlas reads a Python, JavaScript or TypeScript project and maps its files, functions and the links between them, with the line of code behind every link. It runs on your own computer.">
+<link rel="icon" href="{% static 'img/atlas-mark.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'css/atlas.css' %}">
+<script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body class="lp-body">
+{% include "core/_intro.html" %}
+<div class="lp">
+  <header class="lp-nav">
+    <a class="lp-brand" href="{% url 'landing' %}"><span class="rail-brand">{% include "icons.html" with i="logo" %}</span><b>MANU Code Atlas</b></a>
+    <nav class="lp-links" aria-label="Sections"><a href="#features">Features</a><a href="#how">How it works</a><a href="#private">Privacy</a><a href="#run">Run it</a></nav>
+    <div class="lp-nav-r">
+      <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-theme-set="light">{% include "icons.html" with i="sun" %}</button><button type="button" data-theme-set="dark">{% include "icons.html" with i="moon" %}</button></div>
+      <a class="btn primary" href="{% if demo_pid %}{% url 'command_center' demo_pid %}{% else %}{% url 'home' %}{% endif %}">Open Atlas</a>
+    </div>
+  </header>
+
+  <section class="lp-hero">
+    <div class="lp-hero-t">
+      <p class="lp-kicker"><i></i>Code intelligence that runs on your computer</p>
+      <h1>See how your code fits together.</h1>
+      <p class="lp-lede">Atlas reads a project and maps its files, functions and the links between them. Every link comes with the line of code that proves it.</p>
+      <div class="lp-cta">
+        {% if demo_pid %}<a class="btn primary lg" href="{% url 'command_center' demo_pid %}">Open the live demo</a>{% endif %}
+        <a class="btn lg" href="#run">Run it on your computer</a>
+      </div>
+      <ul class="lp-langs" aria-label="Supported languages"><li style="--lc:#5B6CFF">Python</li><li style="--lc:#17A2B8">TypeScript</li><li style="--lc:#F5B231">JavaScript</li><li style="--lc:#2EB88A">Django</li></ul>
+    </div>
+    <div class="lp-shot-wrap">
+      <figure class="lp-shot"><img class="only-dark" src="{% static 'img/landing/cc_dark.webp' %}" alt="Atlas Command Center showing verified relations, relations by kind and parse coverage for a demo project" width="1800" height="1125"><img class="only-light" src="{% static 'img/landing/cc_light.webp' %}" alt="" width="1800" height="1125"></figure>
+      <div class="lp-float f1"><span class="live"></span><div><b>72 of 85</b><small>relations verified</small></div></div>
+      <div class="lp-float f2"><span class="ic ic-r">{% include "icons.html" with i="refresh" %}</span><div><b>2 import cycles</b><small>found in catalog/</small></div></div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="features">
+    <h2 class="lp-h2">What Atlas shows you</h2>
+    <div class="lp-grid4">
+      <article class="card lp-feat"><span class="ic ic-v">{% include "icons.html" with i="graph" %}</span><h3>Code Map</h3><p>Folders, files and functions as a graph. Filter by relation and confidence, focus on one file, and export it.</p></article>
+      <article class="card lp-feat"><span class="ic ic-o">{% include "icons.html" with i="target" %}</span><h3>Impact analysis</h3><p>Pick a file and see everything that depends on it, and how risky a change is, before you touch it.</p></article>
+      <article class="card lp-feat"><span class="ic ic-g">{% include "icons.html" with i="shield" %}</span><h3>Evidence for every link</h3><p>Each relation keeps its source line and a confidence level: verified, high, lower or unresolved.</p></article>
+      <article class="card lp-feat"><span class="ic ic-r">{% include "icons.html" with i="pulse" %}</span><h3>Problems, found</h3><p>Import cycles, unused code, duplicate functions, complex functions and files that failed to parse.</p></article>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-rows">
+    <div class="lp-row"><figure class="lp-shot sm"><img src="{% static 'img/landing/map.webp' %}" alt="Code Map graph of files and their imports" loading="lazy" width="1800" height="1125"></figure>
+      <div><h3>Follow any import, call or route</h3><p>Click a node to see where it is defined, what it uses and what uses it. Double-click a folder to open its files.</p></div></div>
+    <div class="lp-row rev"><figure class="lp-shot sm"><img src="{% static 'img/landing/expl.webp' %}" alt="Code Explorer with source code and relation markers in the gutter" loading="lazy" width="1800" height="1125"></figure>
+      <div><h3>Read the code with its links</h3><p>Coloured dots in the gutter mark each relation on that line. Click one to jump to the other end.</p></div></div>
+    <div class="lp-row"><figure class="lp-shot sm"><img src="{% static 'img/landing/impact.webp' %}" alt="Impact analysis listing files that depend on the selected file" loading="lazy" width="1800" height="1125"></figure>
+      <div><h3>Know what a change touches</h3><p>Impact analysis lists direct and indirect dependents, with the import path that connects them.</p></div></div>
+  </section>
+
+  <section class="lp-sec" id="how">
+    <h2 class="lp-h2">How it works</h2>
+    <ol class="lp-steps">
+      <li class="card"><b>1</b><h3>Add a project</h3><p>Upload a ZIP or point Atlas at a folder on your computer.</p></li>
+      <li class="card"><b>2</b><h3>Atlas scans it</h3><p>It parses Python with <code>ast</code> and JavaScript and TypeScript with Tree-sitter, then resolves imports, calls, inheritance, routes and models.</p></li>
+      <li class="card"><b>3</b><h3>Explore the results</h3><p>Open the Command Center, the Code Map, the Explorer or the generated documentation.</p></li>
+    </ol>
+  </section>
+
+  <section class="lp-sec card lp-private" id="private">
+    <span class="ic ic-g">{% include "icons.html" with i="shield" %}</span>
+    <div><h2 class="lp-h2">Your code stays with you</h2>
+      <p>Atlas reads your files but never runs them, never installs their packages and never sends them anywhere. It listens only on your own computer, behind an access token, and collects no usage data.</p></div>
+  </section>
+
+  <section class="lp-sec" id="run">
+    <h2 class="lp-h2">Run it on your computer</h2>
+    <div class="card lp-run">
+      <p>You need Python 3.12 or newer. In the project folder:</p>
+<pre><code>python -m venv .venv
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py atlas_demo     # optional: adds the demo project
+python manage.py atlas_serve</code></pre>
+      <p class="faint small">Atlas opens in your browser at <code>127.0.0.1:8642</code>.{% if read_only %} This online copy is a read-only demo; uploads and scans work in the version you run yourself.{% endif %}</p>
+    </div>
+  </section>
+
+  <footer class="lp-foot"><span>MANU Code Atlas</span><span class="faint">Python · JavaScript · TypeScript · Django</span></footer>
+</div>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

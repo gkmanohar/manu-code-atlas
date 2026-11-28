@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load atlas %}
+{% block title %}{{ project.name }} · Unused code{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Unused Code Candidates</h1><p>Candidates for review, never for automatic deletion. A symbol is listed only when no resolved relation targets it <em>and</em> its name does not appear in any other analyzed file. Decorated functions, framework hook methods, tests and dunder methods are excluded.</p></div></div>
+<div class="tabs">{% with base=request.path %}<a href="?{% if request.GET.scan %}scan={{ request.GET.scan }}{% endif %}" class="{% if not category %}on{% endif %}">All ({{ scan.dead_code|length }})</a>
+{% for c, n in counts %}<a href="?category={{ c }}{% if request.GET.scan %}&scan={{ request.GET.scan }}{% endif %}" class="{% if category == c %}on{% endif %}">{{ c }}s ({{ n }})</a>{% endfor %}{% endwith %}</div>
+<div class="card"><table class="t"><tr><th>Candidate</th><th>Strength</th><th>Why it is listed</th><th>Why it might still be used</th></tr>
+{% for d in items %}<tr><td><span class="badge">{{ d.kind }}</span> <a href="{% url 'explorer' project.id %}?file={{ d.path|urlencode }}&line={{ d.line }}">{{ d.qualname|default:d.path }}</a><div class="small faint path">{{ d.path }}:{{ d.line }}</div></td>
+<td><span class="badge {% if d.strength == 'moderate' %}moderate{% endif %}">{{ d.strength }}</span></td>
+<td class="small">{% for r in d.reasons %}<div>{{ r }}</div>{% endfor %}</td><td class="small muted">{% for c in d.caveats %}<div>{{ c }}</div>{% empty %}—{% endfor %}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No candidates.</td></tr>{% endfor %}</table></div>
+<p class="small muted" style="margin-top:10px">Not detectable statically: reflection, string-based registration, plugin discovery, use from outside this repository, and calls on objects whose type is unknown.</p>
+{% endblock %}

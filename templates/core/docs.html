@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} · Documentation{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Living Documentation &amp; Exports</h1><p>Generated from scan #{{ scan.number }} only. Regenerate after rescanning. PDF: open the HTML version and print to PDF from your browser (no PDF engine is bundled).</p></div></div>
+{% if newer_scan %}<div class="alert warning">A newer scan (#{{ newer_scan.number }}) exists. Documents below describe scan #{{ scan.number }}.</div>{% endif %}
+{% if read_only %}<div class="alert">Exports are created by the copy of Atlas you run on your computer. Files generated for this demo are listed below.</div>{% else %}<div class="grid g4">
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="what" value="docs"><h2>Architecture document</h2><p class="small muted">Markdown and HTML (with package diagram).</p><button class="btn primary">Generate</button></form>
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="what" value="json"><h2>Full analysis (JSON)</h2><p class="small muted">Files, symbols, relations with evidence, cycles, routes.</p><button class="btn">Export</button></form>
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="what" value="csv"><h2>Relations (CSV)</h2><p class="small muted">One row per relation; spreadsheet formula injection is neutralised.</p><button class="btn">Export</button></form>
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="what" value="graphml"><h2>File graph (GraphML)</h2><p class="small muted">For Gephi, yEd and similar tools.</p><button class="btn">Export</button></form>
+</div>{% endif %}
+<div class="card" style="margin-top:14px"><h2>Generated files</h2>
+<table class="t"><tr><th>File</th><th>Kind</th><th class="num">Size</th><th>Created</th><th></th></tr>
+{% for a in artifacts %}<tr><td class="path">{{ a.filename }}</td><td>{{ a.kind }}</td><td class="num">{{ a.size|filesizeformat }}</td><td>{{ a.created_at|date:"Y-m-d H:i" }}</td>
+<td class="right"><a class="btn sm" href="{% url 'artifact' project.id a.id %}">Download</a>{% if a.kind == 'docs-html' %} <a class="btn sm" href="{% url 'artifact' project.id a.id %}?inline=1" target="_blank" rel="noopener">View</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">Nothing generated for this scan yet.</td></tr>{% endfor %}</table></div>
+{% if preview %}<h3 style="margin-top:18px">Preview</h3><div class="docprev">{{ preview|safe }}</div>{% endif %}
+{% endblock %}

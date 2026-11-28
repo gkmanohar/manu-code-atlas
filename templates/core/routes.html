@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} · API Mapping{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>API Route Map</h1><p>Django URL configurations followed from <code>ROOT_URLCONF</code> through <code>include()</code>. Other frameworks are not mapped yet.</p></div></div>
+{% if "Django" not in frameworks %}<div class="alert warning">No Django project detected. Route mapping is implemented for Django only; Flask, FastAPI and Express routes are not extracted.</div>{% endif %}
+<div class="card"><table class="t"><tr><th>Pattern</th><th>Name</th><th>View</th><th>Kind</th><th>Defined at</th><th>Confidence</th></tr>
+{% for r in scan.routes %}<tr><td class="mono">{{ r.pattern }}{% if r.note %}<div class="small faint">{{ r.note }}</div>{% endif %}</td><td>{{ r.name|default:"" }}</td>
+<td>{% if r.view_path %}<a href="{% url 'explorer' project.id %}?file={{ r.view_path|urlencode }}&line={{ r.view_line }}">{{ r.view_symbol }}</a><div class="small faint path">{{ r.view_path }}</div>{% else %}<span class="path">{{ r.view_symbol|default:r.view }}</span>{% endif %}</td>
+<td class="small">{{ r.view_kind|default:"" }}</td><td><a class="path small" href="{% url 'explorer' project.id %}?file={{ r.file|urlencode }}&line={{ r.line }}">{{ r.file }}:{{ r.line }}</a></td><td><span class="badge {{ r.confidence }}">{{ r.confidence }}</span></td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No routes found.</td></tr>{% endfor %}</table></div>
+{% if route_limits %}<div class="card" style="margin-top:14px"><h2>Not mapped</h2>{% for l in route_limits %}<div class="small"><a class="path" href="{% url 'explorer' project.id %}?file={{ l.path|urlencode }}&line={{ l.line }}">{{ l.path }}:{{ l.line }}</a> {{ l.message }}</div>{% endfor %}</div>{% endif %}
+{% endblock %}

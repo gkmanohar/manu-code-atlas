@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ project.name }} · Data Models{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Database Relationship Analyzer</h1><p>Django model classes, fields and relations derived from source code. Tables are <b>not</b> verified against a live database.</p></div></div>
+{% if not scan.db_models %}<div class="card empty"><h2>No ORM models detected</h2><p>Detection covers Django models (subclasses of <code>django.db.models.Model</code>, directly or through project base classes).</p></div>{% else %}
+<div class="grid g2">
+<div class="card" style="padding:0;position:relative;height:520px"><div id="er" data-src="er-data" style="position:absolute;inset:0"></div>{{ er_json|json_script:"er-data" }}</div>
+<div class="card"><h2>Models</h2>{% for m in scan.db_models %}<div class="rel"><div class="rel-h"><b>{{ m.name }}</b><span class="badge">{{ m.table }}</span>{% if m.abstract %}<span class="badge">abstract</span>{% endif %}
+<a class="small path" href="{% url 'explorer' project.id %}?file={{ m.path|urlencode }}&line={{ m.line }}">{{ m.path }}:{{ m.line }}</a></div>
+<div class="small faint">{{ m.table_source }}</div>
+<table class="t" style="margin-top:6px">{% for f in m.fields %}<tr><td class="mono">{{ f.name }}</td><td>{{ f.type }}</td><td class="small">{% if f.relation %}{{ f.relation }} → {{ f.target }}{% endif %}</td></tr>{% endfor %}</table></div>{% endfor %}
+<h2 style="margin-top:12px">Relations</h2>{% for r in db_rels %}<div class="small"><span class="badge {{ r.confidence }}">{{ r.confidence }}</span> {{ r.target_text }} <span class="faint">{{ r.reason }}</span></div>{% endfor %}
+{% if migrations %}<h2 style="margin-top:12px">Migration files</h2>{% for f in migrations %}<div class="small"><a class="path" href="{% url 'explorer' project.id %}?file={{ f.path|urlencode }}">{{ f.path }}</a></div>{% endfor %}{% endif %}</div>
+</div>{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/cytoscape/cytoscape.min.js' %}"></script><script src="{% static 'js/er.js' %}"></script>{% endblock %}

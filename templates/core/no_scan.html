@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card empty">{% include "icons.html" with i="art" %}
+  {% if active_job %}<h2><span class="spinner"></span> Scanning {{ project.name }}…</h2><p>{{ active_job.message|default:"Queued" }} · {{ active_job.progress }}%</p>
+  <p class="small muted">Make sure a worker is running (<code>python manage.py atlas_serve</code> starts one). This page offers a reload when the job finishes.</p>
+  {% else %}<h2>No completed scan</h2><p>Start a scan to analyze this project.</p>
+  {% with last=scans.0 %}{% if last and last.status == 'failed' %}<div class="alert error">Last scan failed: {{ last.error }}</div>{% endif %}{% endwith %}
+  <form method="post" action="{% url 'start_scan' project.id %}">{% csrf_token %}<button class="btn primary">Scan now</button></form>{% endif %}
+</div>
+{% endblock %}

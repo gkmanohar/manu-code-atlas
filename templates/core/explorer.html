@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load static atlas %}
+{% block title %}{{ project.name }} · Code Explorer{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/codemirror/codemirror.css' %}">{% endblock %}
+{% block mainclass %}flush{% endblock %}
+{% block content %}
+<div class="xws">
+  <aside class="tree" aria-label="Project files">
+    <div class="small muted" style="padding:2px 8px 8px">{{ nfiles }} files · <a style="display:inline;padding:0" href="{% url 'coverage' project.id %}">coverage</a></div>
+    {% for n in tree %}{% if n.type == 'dir' %}<div class="dir" style="padding-left:{{ n.depth|add:0 }}2px">▸ {{ n.name }}</div>
+    {% else %}<a href="?file={{ n.path|urlencode }}{% if request.GET.scan %}&scan={{ request.GET.scan }}{% endif %}" class="{% if current and current.path == n.path %}on{% endif %}" style="padding-left:{{ n.depth|add:1 }}2px" title="{{ n.path }} · {{ n.status }}">
+      <i class="lang-dot" style="background:{{ n.language|langcolor }}"></i>{{ n.name }}
+      {% if n.status == 'failed' %}<span class="st" style="color:var(--red)">failed</span>{% elif n.status == 'partial' %}<span class="st" style="color:var(--amber)">partial</span>{% elif n.status == 'unsupported' %}<span class="st faint">no analyzer</span>{% elif n.status == 'skipped' %}<span class="st faint">skipped</span>{% endif %}</a>{% endif %}{% endfor %}
+  </aside>
+  <section class="code-wrap">
+    {% if current %}
+    <div class="code-h"><span class="path">{{ current.path }}</span>{% include "core/_badge.html" with v=current.status %}<span class="badge">{{ current.language }}</span>
+      <span class="muted small">{{ current.loc }} lines · {{ current.sloc }} SLOC</span>
+      <a class="btn sm" href="{% url 'code_map' project.id %}?level=file&focus={{ current.path|urlencode }}">Show in Code Map</a>
+      <a class="btn sm" href="{% url 'impact' project.id %}?file={{ current.path|urlencode }}">Impact</a></div>
+    <div class="alert warning" id="changed-note" style="display:none;margin:8px 14px">This file changed on disk after the scan; line numbers may be off. Rescan to refresh.</div>
+    <div class="code-host" id="code" data-src="{% url 'api_source' project.id %}?id={{ current.id }}{% if request.GET.scan %}&scan={{ request.GET.scan }}{% endif %}" data-line="{{ line }}"
+         data-explorer="{% url 'explorer' project.id %}" data-scan="{{ request.GET.scan|default:'' }}"></div>
+    {% else %}<div class="empty"><h2>Select a file</h2><p>Choose a file on the left, or search with <kbd>/</kbd>.</p></div>{% endif %}
+  </section>
+  <aside class="right">
+    {% if current %}
+    <h3>Outline</h3>
+    <div class="outline">{% for s in outline %}<a href="#" data-line="{{ s.line }}" style="padding-left:{% if s.parent_qualname %}18{% else %}4{% endif %}px"><span class="kind-ico k-{{ s.kind }}">{{ s.kind|kshort }}</span>{{ s.name }}{% if s.metrics.complexity %}<span class="faint small" style="margin-left:auto">cc {{ s.metrics.complexity }}</span>{% endif %}</a>{% empty %}<p class="small muted">No symbols extracted.</p>{% endfor %}</div>
+    <h3 style="margin-top:16px">Imports</h3>
+    {% for r in imports %}<div class="small" style="margin-bottom:4px"><span class="badge {{ r.confidence }}">{{ r.confidence }}</span>
+      {% if r.dst_file %}<a class="path" href="?file={{ r.dst_file.path|urlencode }}">{{ r.target_text }}</a>{% else %}<span class="path">{{ r.target_text }}</span> <span class="faint">({{ r.scope }})</span>{% endif %}</div>{% empty %}<p class="small muted">None.</p>{% endfor %}
+    <h3 style="margin-top:16px">Imported by</h3>
+    {% for r in imported_by %}<div class="small"><a class="path" href="?file={{ r.src_file.path|urlencode }}&line={{ r.line }}">{{ r.src_file.path }}:{{ r.line }}</a></div>{% empty %}<p class="small muted">No resolved importers.</p>{% endfor %}
+    {% if diagnostics %}<h3 style="margin-top:16px">Diagnostics</h3>{% for d in diagnostics %}<div class="small" style="margin-bottom:4px"><span class="badge {% if d.severity == 'error' %}failed{% endif %}">{{ d.severity }}</span> <a href="#" data-line="{{ d.line }}">L{{ d.line }}</a> {{ d.message }}</div>{% endfor %}{% endif %}
+    <h3 style="margin-top:16px">Relations on selected line</h3><div id="line-rels" class="small muted">Click a coloured gutter dot.</div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/codemirror/codemirror.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/python/python.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/javascript/javascript.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/xml/xml.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/css/css.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/htmlmixed/htmlmixed.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/markdown/markdown.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/clike/clike.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/go/go.js' %}"></script>
+<script src="{% static 'vendor/codemirror/addon/simple.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/rust/rust.js' %}"></script>
+<script src="{% static 'vendor/codemirror/mode/php/php.js' %}"></script>
+<script src="{% static 'js/explorer.js' %}"></script>
+{% endblock %}

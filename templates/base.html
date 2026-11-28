@@ -1,0 +1,108 @@
+{% load static atlas %}<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}MANU Code Atlas{% endblock %}</title>
+<link rel="icon" href="{% static 'img/atlas-mark.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'css/atlas.css' %}">
+{% block head %}{% endblock %}
+<script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body>
+{% include "core/_intro.html" %}
+<div class="app">
+  <aside class="rail" aria-label="Navigation">
+    <a class="rail-brand" href="{% url 'landing' %}" data-label="About MANU Code Atlas" aria-label="About MANU Code Atlas">{% include "icons.html" with i="logo" %}</a>
+    <nav class="rail-nav">
+      <a href="{% url 'home' %}" class="{% if nav_name == 'home' %}on{% endif %}" data-label="Projects" aria-label="Projects">{% include "icons.html" with i="grid" %}</a>
+      {% if current_project %}{% with pid=current_project.id %}{% scanq as sq %}
+      <a href="{% url 'command_center' pid %}{{ sq }}" class="{% if nav_name == 'command_center' %}on{% endif %}" data-label="Command Center" aria-label="Command Center">{% include "icons.html" with i="gauge" %}</a>
+      <a href="{% url 'universe' pid %}{{ sq }}" class="{% if nav_name == 'universe' %}on{% endif %}" data-label="Project Universe" aria-label="Project Universe">{% include "icons.html" with i="orbit" %}</a>
+      <hr>
+      <a href="{% url 'code_map' pid %}{{ sq }}" class="{% if nav_name == 'code_map' %}on{% endif %}" data-label="Code Map" aria-label="Code Map">{% include "icons.html" with i="graph" %}</a>
+      <a href="{% url 'explorer' pid %}{{ sq }}" class="{% if nav_name == 'explorer' %}on{% endif %}" data-label="Code Explorer" aria-label="Code Explorer">{% include "icons.html" with i="file" %}</a>
+      <a href="{% url 'symbols' pid %}{{ sq }}" class="{% if nav_name == 'symbols' %}on{% endif %}" data-label="Symbol Search" aria-label="Symbol Search">{% include "icons.html" with i="search" %}</a>
+      <a href="{% url 'dependencies' pid %}{{ sq }}" class="{% if nav_name == 'dependencies' %}on{% endif %}" data-label="Dependencies" aria-label="Dependencies">{% include "icons.html" with i="link" %}</a>
+      <hr>
+      <a href="{% url 'impact' pid %}{{ sq }}" class="{% if nav_name == 'impact' %}on{% endif %}" data-label="Impact Analysis" aria-label="Impact Analysis">{% include "icons.html" with i="target" %}</a>
+      <a href="{% url 'architecture' pid %}{{ sq }}" class="{% if nav_name == 'architecture' %}on{% endif %}" data-label="Architecture" aria-label="Architecture">{% include "icons.html" with i="layers" %}</a>
+      <a href="{% url 'quality' pid %}{{ sq }}" class="{% if nav_name == 'quality' %}on{% endif %}" data-label="Code Quality" aria-label="Code Quality">{% include "icons.html" with i="pulse" %}</a>
+      <a href="{% url 'dead_code' pid %}{{ sq }}" class="{% if nav_name == 'dead_code' %}on{% endif %}" data-label="Unused Code" aria-label="Unused Code">{% include "icons.html" with i="ghost" %}</a>
+      <a href="{% url 'git' pid %}{{ sq }}" class="{% if nav_name == 'git' %}on{% endif %}" data-label="Git Intelligence" aria-label="Git Intelligence">{% include "icons.html" with i="branch" %}</a>
+      <hr>
+      <a href="{% url 'routes' pid %}{{ sq }}" class="{% if nav_name == 'routes' %}on{% endif %}" data-label="API Mapping" aria-label="API Mapping">{% include "icons.html" with i="route" %}</a>
+      <a href="{% url 'database' pid %}{{ sq }}" class="{% if nav_name == 'database' %}on{% endif %}" data-label="Data Models" aria-label="Data Models">{% include "icons.html" with i="db" %}</a>
+      <a href="{% url 'city' pid %}{{ sq }}" class="{% if nav_name == 'city' %}on{% endif %}" data-label="Codebase City" aria-label="Codebase City">{% include "icons.html" with i="city" %}</a>
+      <a href="{% url 'docs' pid %}{{ sq }}" class="{% if nav_name == 'docs' %}on{% endif %}" data-label="Documentation" aria-label="Documentation">{% include "icons.html" with i="book" %}</a>
+      <a href="{% url 'compare' pid %}" class="{% if nav_name == 'compare' %}on{% endif %}" data-label="Compare Scans" aria-label="Compare Scans">{% include "icons.html" with i="diff" %}</a>
+      <hr>
+      <a href="{% url 'coverage' pid %}{{ sq }}" class="{% if nav_name == 'coverage' %}on{% endif %}" data-label="Analysis Coverage" aria-label="Analysis Coverage">{% include "icons.html" with i="check" %}</a>
+      <a href="{% url 'capabilities' pid %}" class="{% if nav_name == 'capabilities' %}on{% endif %}" data-label="Language Support" aria-label="Language Support">{% include "icons.html" with i="info" %}</a>
+      <a href="{% url 'project_settings' pid %}" class="{% if nav_name == 'project_settings' %}on{% endif %}" data-label="Settings" aria-label="Settings">{% include "icons.html" with i="gear" %}</a>
+      {% endwith %}{% endif %}
+    </nav>
+    <span class="rail-local" data-label="Local only. No telemetry; your code stays on this machine." tabindex="0" aria-label="Local only. No telemetry; your code stays on this machine."></span>
+  </aside>
+
+  <header class="topbar">
+    {% if current_project %}
+      <span class="proj-orb" aria-hidden="true">{{ current_project.name|slice:":1"|upper }}</span>
+      <span class="proj-t"><small>{% if current_project.is_demo %}Demo data{% else %}{{ current_project.get_source_kind_display }}{% endif %}</small><b class="proj">{{ current_project.name }}</b></span>
+      {% if scan %}
+      <form method="get" class="scan-pick">
+        {% for k, v in request.GET.items %}{% if k != 'scan' %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
+        <select name="scan" aria-label="Scan" data-autosubmit>
+          {% for s in scans %}<option value="{{ s.number }}" {% if scan and s.number == scan.number %}selected{% endif %} {% if s.status != 'succeeded' %}disabled{% endif %}>Scan #{{ s.number }}{% if s.status != 'succeeded' %} · {{ s.status }}{% endif %}{% if s.finished_at %} · {{ s.finished_at|date:"M d, H:i" }}{% endif %}</option>{% endfor %}
+        </select>
+      </form>
+      {% endif %}
+      <div class="search" role="search">
+        {% include "icons.html" with i="search" %}
+        <input type="search" id="gsearch" placeholder="Search symbols and files" autocomplete="off"
+               data-endpoint="{% url 'api_search' current_project.id %}{% scanq %}" data-symbols="{% url 'symbols' current_project.id %}"
+               data-explorer="{% url 'explorer' current_project.id %}" aria-label="Search symbols and files">
+        <kbd>/</kbd>
+        <div class="search-results" id="gsearch-results" role="listbox"></div>
+      </div>
+      {% if not read_only %}
+      {% if active_job %}
+        <span class="badge running"><span class="spinner"></span> {{ active_job.kind }} {{ active_job.progress }}%</span>
+      {% else %}
+      <form method="post" action="{% url 'start_scan' current_project.id %}">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn primary" type="submit">{% include "icons.html" with i="refresh" %}{% if scan %}Rescan{% else %}Scan{% endif %}</button>
+      </form>
+      {% endif %}
+      {% else %}<span class="badge">Read-only demo</span>
+      {% endif %}
+    {% else %}<span class="proj-orb" aria-hidden="true">{% include "icons.html" with i="logo" %}</span><span class="proj-t"><small>Software intelligence, local</small><b class="proj">MANU Code Atlas</b></span><span class="spacer"></span>{% endif %}
+    <div class="seg" id="theme-seg" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light">{% include "icons.html" with i="sun" %}Light</button>
+      <button type="button" data-theme-set="dark">{% include "icons.html" with i="moon" %}Dark</button>
+    </div>
+  </header>
+
+  <main class="main {% block mainclass %}{% endblock %}" id="main">
+    {% if messages %}{% for m in messages %}<div class="alert {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="dockbar">
+    <nav class="dock" aria-label="Projects">
+      {% for np in nav_projects|slice:":5" %}<a href="{% url 'command_center' np.id %}" class="{% if current_project and np.id == current_project.id %}on{% endif %}">{{ np.name|truncatechars:22 }}</a>{% endfor %}
+      <a class="plus" href="{% url 'home' %}" aria-label="Add a project">+</a>
+    </nav>
+    {% if not read_only %}<div class="bottom" id="bottom" data-endpoint="{% url 'api_jobs' %}" data-project="{{ current_project.id|default:'' }}"
+          data-active="{% if active_job %}1{% else %}0{% endif %}">
+      <div class="bottom-body" id="jobs-body"></div>
+      <div class="bottom-h" id="bottom-h" role="button" tabindex="0" aria-expanded="false">
+        <i class="jobs-dot"></i><strong>Jobs</strong><span class="count" id="jobs-count">…</span>
+      </div>
+    </div>{% else %}<a class="bottom-h ro-pill" href="{% url 'landing' %}#run"><i class="jobs-dot"></i><strong>Demo</strong><span class="count">Run Atlas yourself</span></a>{% endif %}
+  </footer>
+</div>
+<form id="csrf-holder" class="sr-only">{% csrf_token %}</form>
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

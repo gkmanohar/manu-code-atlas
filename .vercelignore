@@ -1,0 +1,10 @@
+.venv
+atlas_data
+**/__pycache__
+.pytest_cache
+docs
+tools
+tests/*
+!tests/fixtures
+Dockerfile
+render.yaml

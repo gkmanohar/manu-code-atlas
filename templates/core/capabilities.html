@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Language support{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Language Support</h1><p>What each analyzer extracts and resolves, and what it cannot. Languages marked “inventoried only” are counted but not analyzed.</p></div></div>
+<div class="grid g3">{% for lang, c in caps.items %}<div class="card"><div class="card-h"><h2>{{ lang }}</h2><span class="badge {% if 'supported' in c.status %}verified{% endif %}">{{ c.status }}</span></div>
+<p class="small muted">Parser: {{ c.parser }}</p>
+{% if c.extracts %}<h3>Extracts</h3><ul class="small" style="padding-left:16px;margin:0 0 8px">{% for x in c.extracts %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+{% if c.resolves %}<h3>Resolves</h3><ul class="small" style="padding-left:16px;margin:0 0 8px">{% for x in c.resolves %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+<h3>Not resolved</h3><ul class="small muted" style="padding-left:16px;margin:0">{% for x in c.unresolved %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+{% endblock %}

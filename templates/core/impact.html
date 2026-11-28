@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load atlas %}
+{% block title %}{{ project.name }} · Impact{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>Change Impact Analyzer</h1><p>Known downstream dependents of a file, folder or symbol, found by walking resolved relations backwards. This is a static estimate, not a prediction of runtime behaviour.</p></div></div>
+<form method="get" class="row card tight" style="margin-bottom:14px">{% if request.GET.scan %}<input type="hidden" name="scan" value="{{ request.GET.scan }}">{% endif %}
+  <label for="if">Target</label><input id="if" type="text" name="file" value="{{ file }}" list="files" placeholder="file path, or folder path ending with /" style="width:380px">
+  <datalist id="files">{% for f in all_files %}<option value="{{ f }}">{% endfor %}</datalist>
+  <label for="is">Symbol (optional)</label><input id="is" type="text" name="symbol" value="{{ symbol }}" placeholder="e.g. PriceCalculator.total" style="width:240px">
+  <button class="btn primary">Analyze impact</button></form>
+{% if symbols_in_file %}<div class="row small" style="margin-bottom:14px">Narrow to a symbol: {% for s in symbols_in_file %}<a class="chip" href="?file={{ file|urlencode }}&symbol={{ s.qualname|urlencode }}{% if request.GET.scan %}&scan={{ request.GET.scan }}{% endif %}"><span class="kind-ico k-{{ s.kind }}">{{ s.kind|kshort }}</span>{{ s.qualname }}</a>{% endfor %}</div>{% endif %}
+{% if result %}
+<div class="grid g3">
+  <div class="card"><h3>Risk classification</h3><div class="risk {{ result.level }}">{{ result.level }}</div>
+    <ul class="small" style="padding-left:16px;margin:8px 0 0">{% for r in result.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+    <details style="margin-top:10px"><summary>How the level is assigned</summary><p class="small muted" style="margin-top:6px">Low: fewer than 3 affected files. Moderate: 3 or more files, or any HTTP route reaches affected code. High: more than 10 files, an entry point is affected, or the target sits in a dependency cycle. Critical: more than 10 files and over 25% of analyzed files. Unresolved references and dynamic constructs never lower the level; they are reported as unknowns.</p></details></div>
+  <div class="card kpi"><span>Directly affected files</span><b>{{ result.direct|length }}</b><small>{{ result.indirect|length }} more indirectly · {{ result.affected_count }} of {{ result.total_files }} analyzed files</small>
+    <hr><span>Supporting relations by confidence</span><div class="row" style="margin-top:4px">{% for k, v in result.confidences.items %}<span class="badge {{ k }}">{{ k }} {{ v }}</span>{% empty %}<span class="muted small">none</span>{% endfor %}</div></div>
+  <div class="card"><h3>Unknowns</h3>
+    <p class="small">{{ result.unknown|length }} unresolved reference(s) mention this name; {{ result.dynamic|length }} dynamic construct(s) exist in the project.</p>
+    {% for u in result.unknown|slice:":6" %}<div class="small"><a class="path" href="{% url 'explorer' project.id %}?file={{ u.src_path|urlencode }}&line={{ u.line }}">{{ u.src_path }}:{{ u.line }}</a> <span class="faint">{{ u.target_text }}</span></div>{% endfor %}
+    {% for u in result.dynamic|slice:":6" %}<div class="small"><a class="path" href="{% url 'explorer' project.id %}?file={{ u.path|urlencode }}&line={{ u.line }}">{{ u.path }}:{{ u.line }}</a> <span class="faint">{{ u.code }}</span></div>{% endfor %}
+    {% if result.routes %}<h3 style="margin-top:10px">Routes reaching affected code</h3>{% for r in result.routes %}<div class="small"><span class="mono">{{ r.pattern }}</span> → {{ r.view_symbol }}</div>{% endfor %}{% endif %}</div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Affected components</h2>
+<table class="t"><tr><th>Depth</th><th>Component</th><th>Dependency path</th><th>Evidence</th><th>Conf.</th></tr>
+{% for r in result.rows %}<tr><td class="num"><span class="badge">{% if r.depth == 1 %}direct{% else %}{{ r.depth }}{% endif %}</span></td>
+<td><a class="path" href="{% url 'explorer' project.id %}?file={{ r.path|urlencode }}">{{ r.symbol|default:r.path }}</a>{% if r.symbol %}<div class="small faint path">{{ r.path }}</div>{% endif %}</td>
+<td class="chain">{% for p, s in r.via %}{% if not forloop.first %} ← {% endif %}<b>{{ s|default:p|basename }}</b>{% endfor %}</td>
+<td>{% if r.relation %}<a class="small path" href="{% url 'explorer' project.id %}?file={{ r.relation.src_path|urlencode }}&line={{ r.relation.line }}">{{ r.relation.kind }} at L{{ r.relation.line }}</a><div class="evidence">{{ r.relation.evidence }}</div>{% endif %}</td>
+<td>{% if r.relation %}<span class="badge {{ r.relation.confidence }}">{{ r.relation.confidence }}</span>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No resolved dependents. Check the unknowns above before concluding the change is isolated.</td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty"><h2>Choose a target</h2><p>Pick a file (or a folder path ending with “/”), optionally narrow to a symbol, then run the analysis.</p></div>{% endif %}
+{% endblock %}

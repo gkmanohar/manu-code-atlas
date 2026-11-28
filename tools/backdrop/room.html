@@ -1,0 +1,100 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body>
+<script type="module">
+import * as T from 'three';
+const mode=new URLSearchParams(location.search).get('mode')||'dark';
+const D=mode==='dark';
+const W=2400,H=1500;
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
+r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=D?1.0:1.15;r.outputColorSpace=T.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const s=new T.Scene();
+const cam=new T.PerspectiveCamera(56,W/H,.1,100);cam.position.set(0.5,1.3,3.4);cam.lookAt(0.3,1.25,-3);
+const std=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:o.r??.85,metalness:o.m??0,emissive:o.e??0x000000,emissiveIntensity:o.ei??1});
+function box(w,h,d,m,x,y,z,sh=true){const g=new T.Mesh(new T.BoxGeometry(w,h,d),m);g.position.set(x,y,z);g.castShadow=sh;g.receiveShadow=true;s.add(g);return g}
+function cyl(rt,rb,h,m,x,y,z,seg=32){const g=new T.Mesh(new T.CylinderGeometry(rt,rb,h,seg),m);g.position.set(x,y,z);g.castShadow=true;g.receiveShadow=true;s.add(g);return g}
+function ball(rad,m,x,y,z,sx=1,sy=1,sz=1){const g=new T.Mesh(new T.SphereGeometry(rad,32,20),m);g.position.set(x,y,z);g.scale.set(sx,sy,sz);g.castShadow=true;g.receiveShadow=true;s.add(g);return g}
+function cap(rad,len,m,x,y,z,rz=0,ry=0){const g=new T.Mesh(new T.CapsuleGeometry(rad,len,8,24),m);g.position.set(x,y,z);g.rotation.z=rz;g.rotation.y=ry;g.castShadow=true;g.receiveShadow=true;s.add(g);return g}
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
+
+// palette
+const P=D?{wall:0x6f6458,wall2:0x5d544b,floor:0x5a3b26,ceil:0x3a3530,sofa:0x5d6672,cush:0x8a7f72,rug:0x8d8073,wood:0x6b4a32,curt:0xb7a58c,leaf:0x2f5d34,pot:0x2b2b2b}
+           :{wall:0xeeebe6,wall2:0xe2ded8,floor:0xc9a983,ceil:0xf4f2ee,sofa:0xd9d4cc,cush:0xb9c4cf,rug:0xe6e0d6,wood:0xa77e57,curt:0xf3efe8,leaf:0x4f8a4f,pot:0xdedad3};
+const mWall=std(P.wall),mWall2=std(P.wall2),mFloor=std(P.floor,{r:.45}),mCeil=std(P.ceil);
+// room shell: x -5..5, y 0..3.3, back wall z=-4
+box(10,.05,10,mFloor,0,-.025,0,false);
+box(10,.05,10,mCeil,0,3.33,0,false);
+box(.1,3.3,10,mWall2,-5.05,1.65,0);box(.1,3.3,10,mWall2,5.05,1.65,0);
+// back wall with window opening x -4.4..-0.4, y .35..3.0
+box(.6,3.3,.1,mWall,-4.7,1.65,-4.05);
+box(5.4,3.3,.1,mWall,2.3,1.65,-4.05);
+box(4.0,.35,.1,mWall,-2.4,.175,-4.05);
+box(4.0,.3,.1,mWall,-2.4,3.15,-4.05);
+// outside view
+const sky=canvasTex(1024,768,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,0,h);
+  if(D){gr.addColorStop(0,'#1d2a4a');gr.addColorStop(.45,'#5a4f7a');gr.addColorStop(.75,'#e39a5f');gr.addColorStop(1,'#f3c27a');}
+  else{gr.addColorStop(0,'#9cc8f0');gr.addColorStop(.6,'#d8ecfb');gr.addColorStop(1,'#f6fbff');}
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  // tree / hedge silhouettes
+  g.fillStyle=D?'#1d2420':'#6f9a6a';
+  for(let i=0;i<26;i++){const x=Math.random()*w,y=h*.55+Math.random()*h*.2,rr=60+Math.random()*110;g.beginPath();g.arc(x,y,rr,0,7);g.fill();}
+  g.fillRect(0,h*.68,w,h);
+  if(D){g.fillStyle='rgba(255,200,120,.9)';for(let i=0;i<14;i++){g.beginPath();g.arc(Math.random()*w,h*.62+Math.random()*h*.2,3+Math.random()*4,0,7);g.fill();}}
+});
+const out=new T.Mesh(new T.PlaneGeometry(14,8),new T.MeshBasicMaterial({map:sky}));out.position.set(-2.4,1.6,-7);s.add(out);
+// glass + mullions
+const mMull=std(D?0x1c1c1c:0x2f2f2f,{r:.5});
+for(let i=0;i<=5;i++)box(.05,2.65,.08,mMull,-4.4+i*0.8,1.675,-4.05);
+box(4.0,.06,.08,mMull,-2.4,.38,-4.05);box(4.0,.06,.08,mMull,-2.4,2.97,-4.05);box(4.0,.04,.08,mMull,-2.4,2.2,-4.05);
+// curtains
+const mCurt=std(P.curt,{r:1});
+for(let i=0;i<7;i++){cap(.07,3.0,mCurt,-4.62+i*.04,1.6,-3.85+(i%2)*.06);}
+for(let i=0;i<7;i++){cap(.07,3.0,mCurt,-0.15+i*.05,1.6,-3.85+(i%2)*.06);}
+// sun / window light
+const sun=new T.DirectionalLight(D?0xffb070:0xfff4e0,D?2.2:6.5);sun.position.set(-6,4.5,-9);sun.target.position.set(0.5,0,-1);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});sun.shadow.bias=-.0005;s.add(sun,sun.target);
+const winFill=new T.PointLight(D?0x8899ff:0xdfefff,D?6:22,12,1.6);winFill.position.set(-2.4,1.8,-3.2);s.add(winFill);
+s.add(new T.HemisphereLight(D?0x6a6a90:0xf6f6ff,D?0x2a1c12:0xbca48a,D?.55:1.5));
+// sofa
+const mSofa=std(P.sofa,{r:1}),mCush=std(P.cush,{r:1});
+box(3.2,.42,1.05,mSofa,1.6,.33,-3.15);
+box(3.2,.75,.28,mSofa,1.6,.78,-3.62);
+box(.28,.62,1.05,mSofa,0.12,.5,-3.15);box(.28,.62,1.05,mSofa,3.08,.5,-3.15);
+cap(.2,.9,mCush,.95,.68,-3.3,Math.PI/2);cap(.2,.9,mCush,2.25,.68,-3.3,Math.PI/2);
+ball(.24,std(D?0xc58b4a:0xf0b36a,{r:1}),0.55,.86,-3.35,1,1,.45);ball(.22,std(D?0x6b7f6a:0x9cb5a8,{r:1}),2.75,.86,-3.35,1,1,.45);
+for(const x of [.2,3.0])for(const z of [-2.7,-3.6])cyl(.03,.03,.12,std(0x222222),x,.06,z,8);
+// rug + coffee table
+box(4.4,.02,2.8,std(P.rug,{r:1}),1.2,.01,-1.7,false);
+const mWood=std(P.wood,{r:.55});
+cyl(.62,.62,.05,mWood,1.3,.42,-1.7,48);cyl(.05,.05,.4,std(0x2a2a2a),1.3,.2,-1.7,12);
+ball(.12,std(D?0xd9d0c0:0xffffff,{r:.3}),1.15,.52,-1.65);box(.35,.06,.25,std(D?0x8c3b3b:0xc95b4a),1.55,.48,-1.75);
+// floor lamp (warm)
+const mMetal=std(0x2b2b2b,{r:.4,m:.6});
+cyl(.18,.2,.03,mMetal,3.85,.015,-3.0);cyl(.018,.018,1.55,mMetal,3.85,.78,-3.0,10);
+const shade=cyl(.22,.3,.38,std(D?0xffe2b0:0xf3ecde,{r:1,e:D?0xffb45a:0x000000,ei:D?1.6:0}),3.85,1.62,-3.0);shade.castShadow=false;
+if(D){const lamp=new T.PointLight(0xffa04a,9,9,1.5);lamp.position.set(3.85,1.55,-2.9);lamp.castShadow=true;lamp.shadow.mapSize.set(1024,1024);s.add(lamp);
+  const lamp2=new T.PointLight(0xffb26a,3,5,1.6);lamp2.position.set(3.85,1.95,-3.0);s.add(lamp2);}
+// side table + small lamp on left of sofa
+box(.5,.5,.5,mWood,-0.45,.25,-3.3);
+const sm=ball(.16,std(D?0xfff0d0:0xffffff,{r:.4,e:D?0xffc070:0x000000,ei:D?2.2:0}),-0.45,.72,-3.3,1,1.25,1);sm.castShadow=false;
+if(D){const l3=new T.PointLight(0xffb060,3.5,5,1.6);l3.position.set(-0.45,.95,-3.1);s.add(l3);}
+// plant by window
+cyl(.22,.17,.45,std(P.pot,{r:.6}),-3.6,.225,-3.4);
+const mLeaf=std(P.leaf,{r:.8});
+for(let i=0;i<18;i++){const a=i*2.4,h=.7+Math.random()*1.3;ball(.18+Math.random()*.1,mLeaf,-3.6+Math.cos(a)*.35*Math.random(),h,-3.4+Math.sin(a)*.3*Math.random(),1.3,.55,1);}
+// wall art above sofa
+const art=canvasTex(512,360,(g,w,h)=>{g.fillStyle=D?'#2b2a33':'#f7f3ec';g.fillRect(0,0,w,h);
+  const cs=D?['#e07b4f','#d8b25a','#4f7f8f','#9b6bb3']:['#e8946a','#f0c66b','#6aa3b5','#b89ad0'];
+  cs.forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc(100+i*100,180+Math.sin(i)*60,70+i*8,0,7);g.globalAlpha=.85;g.fill();});});
+box(1.5,1.0,.05,std(0x1e1e1e),1.6,2.05,-3.98);
+const am=new T.Mesh(new T.PlaneGeometry(1.4,.9),new T.MeshStandardMaterial({map:art,roughness:.7,emissive:0xffffff,emissiveMap:art,emissiveIntensity:D?.25:.05}));am.position.set(1.6,2.05,-3.95);s.add(am);
+// shelf with books on right wall
+box(.3,.04,1.8,mWood,4.85,1.6,-1.6);box(.3,.04,1.8,mWood,4.85,2.2,-1.6);
+const bookC=D?[0x8c3b3b,0xc9a45a,0x3f5f7a,0x6b8a5a,0xd0c6b0,0x7a4f8a]:[0xd9735f,0xf0c66b,0x6a9fc0,0x86b07a,0xeeeae3,0xa98ac6];
+for(let row=0;row<2;row++)for(let i=0;i<9;i++)box(.2,.28+Math.random()*.08,.08,std(bookC[(i+row*3)%6]),4.85,1.77+row*.6,-2.35+i*.11);
+// ceiling recessed lights (bokeh)
+for(const [x,z] of [[-2,-2],[1.5,-2],[1.5,0.5],[-2,0.5],[4,-1]]){const c=new T.Mesh(new T.CircleGeometry(.09,24),new T.MeshBasicMaterial({color:D?0xffd59a:0xffffff}));c.rotation.x=Math.PI/2;c.position.set(x,3.3,z);s.add(c);}
+r.render(s,cam);window.done=true;
+</script></body></html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ project.name }} · Architecture{% endblock %}
+{% block mainclass %}flush{% endblock %}
+{% block content %}
+<div class="tabs" style="padding:8px 14px 0;margin:0" id="arch-tabs">
+  <a href="#" data-preset="package" class="on">Package diagram</a><a href="#" data-preset="module">Module / file diagram</a>
+  <a href="#" data-preset="class">Class relationships</a><a href="#" data-preset="call">Function call graph</a>
+  {% if scan.routes %}<a href="#" data-preset="component">Application components (Django)</a>{% endif %}
+</div>
+<div class="gws" id="gws" style="flex:1" data-endpoint="{% url 'api_graph' project.id %}" data-node="{% url 'api_node' project.id %}" data-rels="{% url 'api_relations' project.id %}"
+     data-search="{% url 'api_search' project.id %}" data-explorer="{% url 'explorer' project.id %}" data-impact="{% url 'impact' project.id %}"
+     data-layouts="{% url 'api_layouts' project.id %}" data-view="architecture" data-scan="{{ request.GET.scan|default:'' }}" data-init-level="package" data-arch="1">
+  <aside>{% include "core/_graph_controls.html" %}
+    <h3>Labels</h3><p class="small muted">Select a node and rename it for exported diagrams. Saved with the layout.</p>
+    <div class="row"><input type="text" id="g-label" placeholder="Custom label" style="flex:1"><button class="btn sm" id="g-label-set" type="button">Apply</button></div>
+  </aside>
+  <div class="stage"><div id="cy" role="img" aria-label="Architecture diagram"></div><div class="stage-notes" id="g-notes"></div>
+    <div class="stage-tools"><button class="btn sm" id="g-fit" type="button">Fit</button><button class="btn sm" id="g-png" type="button">Export PNG</button><button class="btn sm" id="g-json" type="button">Export JSON</button></div></div>
+  <aside class="insp">{% include "core/_inspector.html" %}</aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/cytoscape/cytoscape.min.js' %}"></script><script src="{% static 'js/graph.js' %}"></script>{% endblock %}

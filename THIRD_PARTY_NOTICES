@@ -1,0 +1,19 @@
+MANU Code Atlas bundles or depends on the following third-party software.
+Full licence texts are in the listed files or in each package's distribution.
+
+Bundled in static/vendor/:
+- Cytoscape.js 3.35.0 — MIT — static/vendor/cytoscape/LICENSE
+- CodeMirror 5.65.21 — MIT — static/vendor/codemirror/LICENSE
+- Chart.js 4.6.2 — MIT — static/vendor/chartjs/LICENSE.md
+- three.js 0.187.0 — MIT — static/vendor/three/LICENSE
+  Modification: static/vendor/three/OrbitControls.js imports from './three.module.js' instead of the bare
+  specifier 'three' so it loads without an import map (required by the strict Content Security Policy).
+- Plus Jakarta Sans 5.3.0 (Fontsource) — SIL OFL 1.1 — static/vendor/fonts/LICENSE-PlusJakartaSans.txt
+- JetBrains Mono 5.3.0 (Fontsource) — SIL OFL 1.1 — static/vendor/fonts/LICENSE-JetBrainsMono.txt
+
+Python packages (installed via pip):
+- Django — BSD-3-Clause
+- tree-sitter, tree-sitter-javascript, tree-sitter-typescript — MIT
+- waitress — Zope Public License 2.1
+- whitenoise — MIT
+- Markdown — BSD-3-Clause

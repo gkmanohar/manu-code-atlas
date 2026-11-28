@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0                # MIT
+pytest-django==4.14.0        # BSD-3-Clause
+playwright==1.65.2           # Apache-2.0 (optional: browser smoke tests)
